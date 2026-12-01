@@ -114,9 +114,11 @@ export default defineConfig({
       // the supported sites only (AUTOFILL_ORIGINS), and "Allow <site>" for a form iframe asks
       // for that one site. Nothing is granted at install. MV2 (Firefox) has no
       // `optional_host_permissions`; origins go in `optional_permissions` there.
+      // Gmail suggestions (off by default) asks for mail.google.com only, when it is turned on,
+      // and gives it back when turned off; listed on its own so reviewers can see it.
       ...(manifestVersion === 3
-        ? { optional_host_permissions: ['<all_urls>'] }
-        : { optional_permissions: ['<all_urls>'] }),
+        ? { optional_host_permissions: ['<all_urls>', 'https://mail.google.com/*'] }
+        : { optional_permissions: ['<all_urls>', 'https://mail.google.com/*'] }),
       // Generated from brand/ by scripts/generate-icons.ts (`pnpm icons`). The toolbar icon is set
       // on the popup entrypoint (popup/index.html), which WXT writes to `action` (MV3) or
       // `browser_action` (Firefox MV2).

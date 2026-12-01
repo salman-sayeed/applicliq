@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   FEATURES,
   FEATURE_IDS,
+  getFeature,
   isFeatureEnabled,
   needsPermissions,
   permissionsToRemove,
@@ -43,9 +44,11 @@ describe('feature registry', () => {
       'encryptedSync',
       'resumeMatch',
       'autofill',
+      'gmailSuggestions',
     ]);
+    expect(isFeatureEnabled(DEFAULT_SETTINGS, 'gmailSuggestions')).toBe(false);
     expect(isFeatureEnabled(withFeatures({ gmailSuggestions: true }), 'gmailSuggestions')).toBe(
-      false,
+      true,
     );
     expect(isFeatureEnabled(DEFAULT_SETTINGS, 'autofill')).toBe(false);
     expect(isFeatureEnabled(withFeatures({ autofill: true }), 'autofill')).toBe(true);
@@ -55,10 +58,13 @@ describe('feature registry', () => {
   });
 
   it('removes only permissions no other enabled feature needs', () => {
-    // Planned features count as off, so their access would be removed in full.
+    // Gmail suggestions asks for mail.google.com only, and gives it back when turned off.
+    expect(getFeature('gmailSuggestions').permissions).toEqual({
+      origins: ['https://mail.google.com/*'],
+    });
     expect(
       permissionsToRemove(withFeatures({ gmailSuggestions: true }), 'gmailSuggestions'),
-    ).toEqual({ permissions: [], origins: ['https://gmail.googleapis.com/*'] });
+    ).toEqual({ permissions: [], origins: ['https://mail.google.com/*'] });
     // Autofill itself needs nothing beyond what the popup already has.
     expect(permissionsToRemove(withFeatures({ autofill: true }), 'autofill')).toEqual({
       permissions: [],

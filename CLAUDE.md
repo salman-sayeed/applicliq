@@ -30,7 +30,8 @@ apps/
                         page), background.ts, extract.content.ts, job-badge.content.ts (saved-job
                         page badge, injected by background), picker.content.ts ("pick from page"),
                         autofill.content.ts (Autofill agent, injected into all frames on demand),
-                        autofill-button.content.ts (optional on-page button, registered at runtime)
+                        autofill-button.content.ts (optional on-page button, registered at runtime),
+                        gmail.content.ts (Gmail suggestions, registered at runtime on mail.google.com)
     src/components/     JobPanel (save form + per-page draft, tab following in the sidebar),
                         JobForm, SavedJob, RecentJobs, form.css
     src/lib/draft.ts    form drafts in storage.session (per page URL, 24 h), toolbar "•" badge
@@ -47,8 +48,13 @@ apps/
                         autofill-agent.ts (in-page agent), autofill-page.ts (shadow-DOM UI),
                         autofill-background.ts (tab → job links, Mark as applied, saved answers)
     src/components/AutofillPanel.svelte  preview + fill + undo (lazy, in JobPanel)
+    src/lib/gmail-background.ts  Gmail suggestions: script registration, matching, apply/undo/dismiss,
+                        handled-hash store, per-tab toolbar dot; gmail-page.ts (the banner, shadow DOM)
+    src/components/GmailSuggestion.svelte  the suggestion in the popup ("Only a dot" mode, lazy)
 docs/screenshots/       capture.mjs (dashboard shots), capture-extension.mjs (sidebar, pick from
                         page, right-click menu on fictional postings from demo-job.html)
+docs/gmail-testing.md   Gmail suggestions manual checklist (test emails to send yourself)
+docs/amo-permissions.md why the optional mail.google.com permission exists (Firefox reviewer notes)
 docs/google-setup.md    creating the OAuth client IDs (env vars in apps/extension/.env, apps/web/.env)
 docs/store-listing.md   Chrome Web Store / Edge / AMO listing text, permission justifications
 .github/workflows/      ci.yml (format, lint, typecheck, test, build on PRs and main);
@@ -94,6 +100,11 @@ packages/
                         normalize, fields (synonym table, confidence), format (phone/date/salary),
                         options (pick an option), answers, plan (preview), dom/ (scan + adapters,
                         fill, rules = never-fill, confirm). __fixtures__: real forms per platform
+    src/gmail/          Gmail suggestions, imported as `@applicliq/core/gmail` (lazy): selectors.ts (every
+                        Gmail selector), dom (read the open email, message-id time, hash), text,
+                        domains (ATS, job boards, scheduling and assessment links), classify (rule-based
+                        categories), match (email → saved job), suggest (status rules). __fixtures__:
+                        49 synthetic emails + a saved Gmail conversation (no real emails, ever)
     src/resumes.ts      resume records (sanitize, word count), resumeSyncEnabled, linkResumeLabels
                         (resumeVersion → resumeId migration), pickResume, copyName
     src/match/          Resume match, pure, imported as `@applicliq/core/match` (lazy, not in the
@@ -144,6 +155,8 @@ packages/
                         exported as `@applicliq/ui/resume-match`, always loaded with import()),
                         run-match.ts + match.worker.ts (long texts in a web worker). Pages that render
                         it add `@source` for it. sections/ResumesSection: Settings → Resumes
+    src/settings/sections/GmailSection.svelte  Settings → Gmail suggestions (categories, sensitivity,
+                        banner or dot)
     src/encryption/     Settings → Sync & data → Encryption (EncryptionPanel, lazy), UnlockForm,
                         UnlockDialog (web /app), passphrase fields, recovery code step. Pages that
                         render settings add `@source` for it
@@ -229,7 +242,7 @@ type Job = {
   salary?: { min?: number; max?: number; currency?: string; period?: 'hour' | 'month' | 'year' };
   source?: string;
   status: JobStatus;
-  history: { status: JobStatus; at: number }[];
+  history: { status: JobStatus; at: number; via?: 'email' }[]; // via: a Gmail suggestion
   notes?: string;
   tags?: string[];
   resumeId?: string; // Resume.id (Settings → Resumes)
@@ -260,7 +273,9 @@ type Job = {
 ```
 
 - All timestamps are epoch milliseconds.
-- `history` gets a new entry whenever `status` changes (the repository does this).
+- `history` gets a new entry whenever `status` changes (the repository does this). A change
+  accepted from a Gmail suggestion (`repo.updateJobFromEmail`) is marked `via: 'email'` and dated
+  when the email arrived; `repo.revertJob(previous)` is its Undo.
 - `updatedAt` is bumped on every write; it decides merges.
 
 ### Imports
@@ -287,7 +302,7 @@ with dates within 3 days. LinkedIn imports use source `linkedin` (the scraper's 
 
 `Settings` (`packages/core/src/settings.ts`) is one typed object with a `version` and an
 `updatedAt`, grouped in sections (goals, automation, notifications, jobPages, appearance, regional,
-labels, sync, helpers, insights, resumes, autofill, features). It is stored in the `settings` table as two rows: `app` (synced keys) and `device`
+labels, sync, helpers, insights, resumes, autofill, gmail, features). It is stored in the `settings` table as two rows: `app` (synced keys) and `device`
 (`DEVICE_KEYS`: notification settings, the weekly recap's switch/day/time, the page badge's
 on/position/sites and device-scoped feature switches, which never leave the
 browser). `helpers` holds the Smart helpers' sub-toggles and options, `notDuplicatePairs` (`idA|idB`,
@@ -427,3 +442,46 @@ already has; clipboard and downloads come from clicks. Duplicates: same normaliz
 amounts are never converted with live rates. Insights count imported applications, but status
 changes an import recorded at import time are not used as reply dates. Insights, the compare
 view and the follow-up dialog load with dynamic `import()`.
+
+### Gmail suggestions
+
+Feature `gmailSuggestions` (default off, device, extension only). Permission: optional host
+`https://mail.google.com/*` only (`GMAIL_ORIGIN`), requested from the click that turns it on,
+removed when it is turned off. No Gmail API, no OAuth scopes, no network calls. English emails
+only for now (`looksEnglish`).
+
+**Privacy rules (never break these):**
+
+- Only read the single email the user has OPEN on screen. Never read the inbox list, other
+  emails, attachments or drafts.
+- Process the text in memory only. Never store, sync or log email content, subjects or addresses.
+- The only thing stored: a hash of the Gmail message id (`hashMessageId`) for dismissed/handled
+  suggestions (`gmail-handled` in `storage.local`, not synced, purged after 90 days).
+- Never change a job's status without the user clicking.
+
+- **Flow**: the background registers `gmail.content.ts` (`syncGmailScript`) while the feature is on
+  and the access granted. On a URL hash change or DOM mutation (throttled to 400 ms) it checks
+  for an open conversation (`isEmailOpen`, `openMessageId`); a new message is read once
+  (`readOpenEmail`: newest expanded received message, quoted history, drafts, the user's own
+  `#msg-a:` messages and attachments skipped), classified in the page (`classifyEmail`), and only
+  a job email goes to the background (`applicliq:gmail-email`) to be matched (`suggestFromEmail`).
+  Gmail enforces Trusted Types and a strict CSP: the banner is DOM APIs in a closed shadow root,
+  never innerHTML. Selectors live only in `packages/core/src/gmail/selectors.ts`.
+- **Classify**: weighted phrase patterns per category (rejected, interview, assessment, offer,
+  received), each counted once, subject ×1.25; positive cues skipped when negated in their clause,
+  conditional ones ("if…") count a third, weak rejection cues ignored in scheduling sentences.
+  Job alerts/newsletters and recruiter cold outreach (without "your application") give nothing.
+  Rejected wins over others at the threshold, then offer; otherwise a margin is needed.
+  Sensitivity: normal 2.5 / strict 4 (and a larger margin).
+- **Match**: candidates are live jobs at saved/applied/assessment/interview (+offer for offer
+  emails). Company (sender name, sender domain, subject, body; single-word names need a capital in
+  prose) is required; title, ATS sender + company, recency and status fit add. Confidence ≥ 0.45
+  (strict 0.6); close runners-up lower it and become alternatives (max 3).
+- **Status**: never backwards (`suggestedStatus`) except to Rejected; "received" suggests Applied
+  only from Saved; same status = no suggestion. Interview/assessment offer "Add date"
+  (`interviewAt` / `followUpAt`).
+- **Settings** `settings.gmail` (synced): per-category switches, `sensitivity` normal/strict,
+  `display` banner/dot. "Only a dot" shows "•" on the tab's toolbar icon and the popup shows the
+  suggestion (session storage `gmail-tabs`, job and status only).
+- Manual test plan: [docs/gmail-testing.md](docs/gmail-testing.md); reviewer notes:
+  [docs/amo-permissions.md](docs/amo-permissions.md).

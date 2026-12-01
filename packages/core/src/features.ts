@@ -1,6 +1,9 @@
 import { AUTOFILL_ORIGINS } from './autofill/sites';
 import type { Settings } from './settings';
 
+/** The one site Gmail suggestions asks for (all accounts: /mail/u/0/, /mail/u/1/, …). */
+export const GMAIL_ORIGIN = 'https://mail.google.com/*';
+
 /**
  * The feature registry. Every optional feature is listed here, can be turned on and off in
  * Settings → Features, and asks for its browser permissions only when it is turned on.
@@ -210,13 +213,18 @@ export const FEATURES: readonly FeatureDefinition[] = [
   {
     id: 'gmailSuggestions',
     name: 'Gmail suggestions',
-    description: 'Suggest status changes from job emails in your Gmail.',
+    description:
+      'When you open a job email in Gmail (a rejection, an interview invite, an offer), suggest updating the job. Only the email you open is read, on this device; nothing changes until you click.',
     defaultEnabled: false,
-    permissions: { origins: ['https://gmail.googleapis.com/*'] },
-    permissionNotes: ['Read job-related emails in your Gmail, on this device only.'],
+    // Read the email open in a Gmail tab, in the page itself: no Gmail API, no Google sign-in
+    // scopes, no network requests. The access is asked for when the feature is turned on.
+    permissions: { origins: [GMAIL_ORIGIN] },
+    permissionNotes: [
+      'Read and change pages on mail.google.com: to read the one email you have open (English only for now) and show a suggestion above it. Nothing is stored or sent anywhere.',
+    ],
     syncScope: 'device',
     platforms: EXTENSION,
-    implemented: false,
+    implemented: true,
   },
 ];
 

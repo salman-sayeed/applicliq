@@ -92,6 +92,11 @@
       icon: 'M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16v4zM13.5 6.5l4 4',
     },
     {
+      title: 'Status updates from Gmail',
+      text: 'Open a rejection or an interview invite in Gmail and AppliCliq offers to update that job. Only the email you open is read, on your device; nothing changes until you click.',
+      icon: 'M4 6h16v12H4zM4 7l8 6 8-6M16 16l2 2 4-4',
+    },
+    {
       title: 'Follow-ups and offers',
       text: 'Follow-up messages from templates, a list of applications waiting on one, and offers compared side by side with deadline reminders.',
       icon: 'M4 6h16v12H4zM4 7l8 6 8-6',

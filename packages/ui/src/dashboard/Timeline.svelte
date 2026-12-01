@@ -26,7 +26,7 @@
           <span class="font-medium">{prefs.status(entry.status)}</span>
           <span class="text-ink-muted block text-xs">
             <time datetime={new Date(entry.at).toISOString()}>{prefs.dateTime(entry.at)}</time>
-            · {formatAgo(entry.at)}
+            · {formatAgo(entry.at)}{entry.via === 'email' ? ' · from email' : ''}
           </span>
         </div>
       </li>

@@ -177,9 +177,28 @@ export type Settings = {
     /** Voluntary EEO questions: leave them empty, or answer "Decline to self-identify". */
     eeo: EeoChoice;
   };
+  /**
+   * Gmail suggestions (feature `gmailSuggestions`): which kinds of email to suggest a status
+   * change for, how sure it must be, and how to show it.
+   */
+  gmail: {
+    rejected: boolean;
+    interview: boolean;
+    assessment: boolean;
+    offer: boolean;
+    /** "We received your application": suggests Applied for a job still at Saved. */
+    received: boolean;
+    sensitivity: GmailSensitivity;
+    /** A banner above the open email, or only a dot on the toolbar icon (the popup shows it). */
+    display: GmailDisplay;
+  };
   /** Feature switches (see `features.ts`); device-scoped ones are in `DEVICE_KEYS`. */
   features: FeatureSettings;
 };
+
+/** Strict asks for clearer emails and closer job matches before suggesting anything. */
+export type GmailSensitivity = 'normal' | 'strict';
+export type GmailDisplay = 'banner' | 'dot';
 
 /** What Autofill does with voluntary EEO questions. The user's own answers are never stored. */
 export type EeoChoice = 'skip' | 'decline';
@@ -200,6 +219,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   'insights',
   'resumes',
   'autofill',
+  'gmail',
   'features',
 ];
 
@@ -268,6 +288,15 @@ export const DEFAULT_SETTINGS: Settings = {
     markAppliedAutomatically: false,
     markAppliedOnFill: false,
     eeo: 'skip',
+  },
+  gmail: {
+    rejected: true,
+    interview: true,
+    assessment: true,
+    offer: true,
+    received: true,
+    sensitivity: 'normal',
+    display: 'banner',
   },
   features: { ...DEFAULT_FEATURES },
 };
@@ -511,6 +540,15 @@ export const SETTINGS_SCHEMA: {
     markAppliedAutomatically: bool,
     markAppliedOnFill: bool,
     eeo: oneOf(['skip', 'decline']),
+  },
+  gmail: {
+    rejected: bool,
+    interview: bool,
+    assessment: bool,
+    offer: bool,
+    received: bool,
+    sensitivity: oneOf(['normal', 'strict']),
+    display: oneOf(['banner', 'dot']),
   },
   features: Object.fromEntries(FEATURE_IDS.map((id) => [id, bool])) as Record<
     FeatureId,

@@ -2,7 +2,7 @@
   import Seo from '#lib/Seo.svelte';
   import { GITHUB_URL } from '#lib/links.ts';
 
-  const EFFECTIVE = 'November 24, 2026';
+  const EFFECTIVE = 'December 1, 2026';
 </script>
 
 <Seo
@@ -53,6 +53,10 @@
     </li>
     <li>
       resumes you paste in Settings → Resumes (for Resume match), and skills you chose to ignore;
+    </li>
+    <li>
+      if you turn on Gmail suggestions: hashes of the Gmail email IDs whose suggestion you answered
+      or dismissed (never the email itself);
     </li>
     <li>your settings: application goals, when to mark a job ghosted, and theme.</li>
   </ul>
@@ -105,6 +109,39 @@
       Reading a form uses access to the tab you opened AppliCliq on. The optional on-page button
       asks for access to the supported form sites only (Greenhouse, Lever, Ashby, Google Docs for
       Google Forms, Microsoft Forms) and gives it back when turned off.
+    </li>
+  </ul>
+
+  <h2 id="gmail-suggestions">Gmail suggestions</h2>
+  <p>
+    Gmail suggestions (off unless you turn it on, in the browser extension only) notices when you
+    open a job email in Gmail, such as a rejection, an interview invite, an assessment or an offer,
+    and suggests updating the matching saved job. It works inside the Gmail page in your browser. It
+    does not use the Gmail API, asks Google for no extra permissions, and makes no network requests.
+  </p>
+  <ul>
+    <li>
+      <strong>Only the email you open.</strong> AppliCliq reads the one email open on your screen: its
+      subject, sender name and address, and the text of the newest message. It never reads your inbox
+      list, other emails, attachments or drafts.
+    </li>
+    <li>
+      <strong>Processed in memory only.</strong> The email is read, compared with your saved jobs and
+      forgotten. Its content, subject and addresses are never stored, synced, logged or sent anywhere.
+    </li>
+    <li>
+      <strong>The only thing kept:</strong> when you answer or dismiss a suggestion, a one-way hash of
+      Gmail's ID for that email, so the suggestion doesn't come back. It stays in your browser (never
+      synced) and is deleted after 90 days.
+    </li>
+    <li>
+      <strong>You decide.</strong> A job's status never changes unless you click. When you accept, the
+      job's history notes the change came from an email and when the email arrived, and nothing else about
+      it.
+    </li>
+    <li>
+      Turning it on asks your browser for access to <code>mail.google.com</code> only; turning it off
+      gives that access back. English emails only for now.
     </li>
   </ul>
 
@@ -179,6 +216,10 @@
       it.
     </li>
   </ul>
+  <p>
+    Gmail suggestions doesn't use any Google API or permission: it reads the email you open in the
+    Gmail page itself, in your browser (see <a href="#gmail-suggestions">Gmail suggestions</a>).
+  </p>
   <p>
     AppliCliq's use and transfer of information received from Google APIs adheres to the
     <a href="https://developers.google.com/terms/api-services-user-data-policy">

@@ -18,6 +18,10 @@
     "./autofill": {
       "types": "./src/autofill/index.ts",
       "default": "./src/autofill/index.ts"
+    },
+    "./gmail": {
+      "types": "./src/gmail/index.ts",
+      "default": "./src/gmail/index.ts"
     }
   },
   "scripts": {

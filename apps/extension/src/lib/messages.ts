@@ -84,6 +84,99 @@ export type AutofillButtonReply =
   | { action: 'open-toolbar' }
   | { action: 'empty-profile' };
 
+// --- Gmail suggestions --------------------------------------------------------------------------
+// Email text travels only from the Gmail tab to the background, in memory, for matching against
+// saved jobs. It is never stored, synced or logged; only a hash of the message id is kept.
+
+/** Gmail page → background: the feature's options (asked when an email opens). */
+export type GmailConfigMessage = { type: 'applicliq:gmail-config' };
+
+export type GmailConfig = {
+  enabled: boolean;
+  sensitivity: 'normal' | 'strict';
+  /** Categories the user wants suggestions for. */
+  categories: import('@applicliq/core/gmail').EmailCategory[];
+};
+
+/** Gmail page → background: an email that looks like a job email (classified in the page). */
+export type GmailEmailMessage = {
+  type: 'applicliq:gmail-email';
+  hash: string;
+  email: import('@applicliq/core/gmail').EmailText;
+  classification: import('@applicliq/core/gmail').Classification;
+  /** When it arrived, if known. */
+  emailAt?: number;
+};
+
+/** A job as the banner shows it. */
+export type GmailJobOption = {
+  jobId: string;
+  /** "Northwind Traders · Frontend Engineer" */
+  jobName: string;
+  status: import('@applicliq/core').JobStatus;
+  statusLabel: string;
+};
+
+/** A suggestion, ready to show (banner or popup). */
+export type GmailSuggestionView = {
+  hash: string;
+  category: import('@applicliq/core/gmail').EmailCategory;
+  job: GmailJobOption;
+  /** The suggested status. */
+  status: import('@applicliq/core').JobStatus;
+  statusLabel: string;
+  alternatives: GmailJobOption[];
+  dateField?: 'interviewAt' | 'followUpAt';
+  emailAt: number;
+  /** Every status with the user's labels, for "Change…". */
+  statuses: { value: import('@applicliq/core').JobStatus; label: string }[];
+};
+
+export type GmailEmailReply =
+  | { action: 'banner'; suggestion: GmailSuggestionView }
+  /** Shown as a dot on the toolbar icon; the popup has it. */
+  | { action: 'dot' }
+  | { action: 'none' }
+  /** The feature is off: the page script stops. */
+  | { action: 'off' };
+
+/** Banner or popup → background: Yes (or Save in "Change…"). */
+export type GmailApplyMessage = {
+  type: 'applicliq:gmail-apply';
+  hash: string;
+  jobId: string;
+  status: import('@applicliq/core').JobStatus;
+  emailAt: number;
+  interviewAt?: number;
+  followUpAt?: number;
+  /** The Gmail tab, when sent from the popup (clears its dot). */
+  tabId?: number;
+};
+
+export type GmailApplyReply = { ok: true; jobName: string; statusLabel: string } | { ok: false };
+
+/** Undo of the last Yes for this email. */
+export type GmailUndoMessage = { type: 'applicliq:gmail-undo'; hash: string; tabId?: number };
+
+/** Dismiss: never show a suggestion for this email again. */
+export type GmailDismissMessage = { type: 'applicliq:gmail-dismiss'; hash: string; tabId?: number };
+
+/** "Change…" → search saved jobs by title or company. */
+export type GmailJobsMessage = { type: 'applicliq:gmail-jobs'; query: string };
+export type GmailJobsReply = { jobs: GmailJobOption[] };
+
+/** The Gmail tab closed its email (or opened another without a suggestion): drop the dot. */
+export type GmailClosedMessage = { type: 'applicliq:gmail-closed' };
+
+export type GmailMessage =
+  | GmailConfigMessage
+  | GmailEmailMessage
+  | GmailApplyMessage
+  | GmailUndoMessage
+  | GmailDismissMessage
+  | GmailJobsMessage
+  | GmailClosedMessage;
+
 export type BackgroundMessage =
   | JobsChangedMessage
   | OpenJobMessage
@@ -93,7 +186,8 @@ export type BackgroundMessage =
   | AutofillConfirmedMessage
   | AutofillMarkAppliedMessage
   | AutofillSaveAnswerMessage
-  | AutofillButtonMessage;
+  | AutofillButtonMessage
+  | GmailMessage;
 
 /**
  * Wakes the background after a write, so the toolbar badge, reminder alarms and Drive sync

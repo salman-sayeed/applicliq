@@ -43,9 +43,13 @@ export function sanitizeRecord(value: unknown): JobRecord | undefined {
     if (offer) job.offer = offer;
     else delete job.offer;
   }
-  job.history = history.filter(
-    (h): h is StatusChange => isObject(h) && isStatus(h.status) && isTime(h.at),
-  );
+  job.history = history
+    .filter((h): h is StatusChange => isObject(h) && isStatus(h.status) && isTime(h.at))
+    .map((h) =>
+      h.via === 'email'
+        ? { status: h.status, at: h.at, via: 'email' }
+        : { status: h.status, at: h.at },
+    );
   return job;
 }
 
