@@ -1,0 +1,231 @@
+<!doctype html>
+<!--
+  A fictional job application form in the style of a hosted applicant tracking system, for the
+  Autofill screenshot in scripts/screenshots.ts. Not a real company. Nothing is submitted: the
+  form has no action and the submit button is never clicked.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Apply: Frontend Engineer, Energy Dashboards · Halcyon Grid</title>
+    <style>
+      :root {
+        --bg: #fff;
+        --soft: #f6f7f9;
+        --ink: #15171c;
+        --text: #3b4250;
+        --muted: #6b7280;
+        --line: #d9dde3;
+        --accent: #0b7a5b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111317;
+          --soft: #181b21;
+          --ink: #f3f4f6;
+          --text: #d1d5db;
+          --muted: #9ca3af;
+          --line: #313744;
+          --accent: #34d399;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.5 ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+      header {
+        padding: 22px 40px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--soft);
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--ink);
+      }
+      .logo i {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #10b981, #0e7490);
+      }
+      h1 {
+        margin: 14px 0 2px;
+        font-size: 24px;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      main {
+        max-width: 720px;
+        padding: 26px 40px 60px;
+      }
+      h2 {
+        font-size: 17px;
+        color: var(--ink);
+        margin: 0 0 14px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 18px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 14px;
+      }
+      label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      label .req {
+        color: #dc2626;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 8px 10px;
+      }
+      textarea {
+        min-height: 76px;
+        resize: vertical;
+      }
+      .upload {
+        border: 1px dashed var(--line);
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 10px 0 22px;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        color: #fff;
+        background: var(--accent);
+        border: 0;
+        border-radius: 6px;
+        padding: 10px 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="logo"><i></i>Halcyon Grid</span>
+      <h1>Frontend Engineer, Energy Dashboards</h1>
+      <div class="sub">Remote (US) · Engineering · Full-time</div>
+    </header>
+    <main>
+      <form id="application" onsubmit="return false;">
+        <h2>Apply for this job</h2>
+        <div class="row">
+          <div class="field">
+            <label for="first_name">First Name <span class="req">*</span></label>
+            <input id="first_name" name="first_name" type="text" autocomplete="off" required />
+          </div>
+          <div class="field">
+            <label for="last_name">Last Name <span class="req">*</span></label>
+            <input id="last_name" name="last_name" type="text" autocomplete="off" required />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="off" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="off" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="resume">Resume/CV <span class="req">*</span></label>
+          <div class="upload"><input id="resume" name="resume" type="file" /></div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="field">
+            <label for="linkedin">LinkedIn Profile</label>
+            <input id="linkedin" name="linkedin" type="url" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="url" autocomplete="off" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="location">Location (City)</label>
+          <input id="location" name="location" type="text" autocomplete="off" />
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="authorized"
+              >Are you legally authorized to work in the country you live in?
+              <span class="req">*</span></label
+            >
+            <select id="authorized" name="authorized">
+              <option value="">Select...</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sponsorship"
+              >Will you now or in the future require visa sponsorship?
+              <span class="req">*</span></label
+            >
+            <select id="sponsorship" name="sponsorship">
+              <option value="">Select...</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="hear">How did you hear about this job?</label>
+          <select id="hear" name="hear">
+            <option value="">Select...</option>
+            <option>Job board</option>
+            <option>Referral</option>
+            <option>Company website</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="why">Why do you want to work here?</label>
+          <textarea id="why" name="why"></textarea>
+        </div>
+        <button type="submit">Submit application</button>
+      </form>
+    </main>
+  </body>
+</html>

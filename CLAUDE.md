@@ -51,8 +51,8 @@ apps/
     src/lib/gmail-background.ts  Gmail suggestions: script registration, matching, apply/undo/dismiss,
                         handled-hash store, per-tab toolbar dot; gmail-page.ts (the banner, shadow DOM)
     src/components/GmailSuggestion.svelte  the suggestion in the popup ("Only a dot" mode, lazy)
-docs/screenshots/       capture.mjs (dashboard shots), capture-extension.mjs (sidebar, pick from
-                        page, right-click menu on fictional postings from demo-job.html)
+store-screenshots/      1280x800 store PNGs (light, numbered), opera/ 800x500 copies, captions.md,
+                        promo-tile-440x280.png: all written by `pnpm screenshots`, never by hand
 docs/gmail-testing.md   Gmail suggestions manual checklist (test emails to send yourself)
 docs/amo-permissions.md why the optional mail.google.com permission exists (Firefox reviewer notes)
 docs/google-setup.md    creating the OAuth client IDs (env vars in apps/extension/.env, apps/web/.env)
@@ -65,6 +65,16 @@ docs/store-listing.md   Chrome Web Store / Edge / AMO listing text, permission j
 brand/                  source logo (applicliq-logo.png; an .svg is used instead if added)
 scripts/generate-icons.ts  `pnpm icons`: extension icons, favicons, PWA icons, web manifest,
                         og-image and logo images, all generated from brand/ with sharp
+scripts/screenshots.ts  `pnpm screenshots`: builds the extension, loads it in Playwright's Chromium,
+                        seeds scripts/demo-data.ts into its IndexedDB and captures every screen at
+                        1280x800 @2x, light and dark: WebP for the site
+                        (apps/web/src/lib/assets/screenshots/<name>-<theme>.webp, read by
+                        apps/web/src/lib/shots.ts) and store-screenshots/. Fixture pages (job
+                        postings, an application form, an email view, import.csv, the promo tile)
+                        are in scripts/screenshots/ and served by Playwright at fictional hosts;
+                        every other request is blocked. Re-run before each release.
+scripts/demo-data.ts    fictional demo data (~40 jobs, offers, resumes, autofill profile, goals);
+                        only the screenshot script imports it, which also fails if it is in a build
 scripts/generate-readme-cards.ts  `pnpm readme:cards`: the README's store cards as light/dark SVGs
                         (docs/readme/), styled like apps/web/src/lib/StoreGrid.svelte
 redirect-site/          `_redirects` deployed to the old career-pocket Pages project (301 to the
@@ -187,6 +197,8 @@ pnpm lint           # ESLint
 pnpm format         # Prettier
 pnpm icons          # regenerate icons and images from brand/ (commit the output)
 pnpm readme:cards   # regenerate the README store cards (docs/readme/*.svg) after a store change
+pnpm screenshots    # site + store screenshots from demo data (re-run before each release; first
+                    # time: pnpm exec playwright install chromium)
 ```
 
 ## Rules

@@ -6,8 +6,19 @@
 
 <p align="center"><sub>Formerly Career Pocket. Your saved jobs and sync carry over as they are.</sub></p>
 
+<table align="center">
+  <tr>
+    <td><img src="store-screenshots/01-popup-save-job.png" alt="The AppliCliq popup on a job posting: title, company and location filled in from the page, with a Heads up note about an old posting." width="400" /></td>
+    <td><img src="store-screenshots/02-dashboard-board.png" alt="The dashboard's board view: job cards in Saved, Applied, Assessment, Interview and Offer columns." width="400" /></td>
+  </tr>
+  <tr>
+    <td><img src="store-screenshots/04-sidebar-resume-match.png" alt="The sidebar next to a job posting, showing which of the job's skills are on your resume." width="400" /></td>
+    <td><img src="store-screenshots/05-insights.png" alt="Insights: response, interview and offer rates by source and work type, and reply times." width="400" /></td>
+  </tr>
+</table>
+
 <p align="center">
-  <img src="docs/screenshots/store/dashboard-list.png" alt="The AppliCliq dashboard: a list of job applications with status, location and salary, and one job's details open in a side panel." width="800" />
+  ▶ <a href="apps/web/src/lib/assets/screenshots/save-a-job.mp4">Watch the demo: saving a job in seconds</a> (37 s, no sound)
 </p>
 
 ## Get it
