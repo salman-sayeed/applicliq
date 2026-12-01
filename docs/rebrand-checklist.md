@@ -60,7 +60,6 @@ their data: everything stored in their browsers or Drive still uses the old iden
 | ICS UID `…-interview@career-pocket`                               | re-exported interviews would become duplicate calendar events |
 | Firefox ID `career-pocket@career-pocket`, Chrome `key`            | the extension's identity and Google redirect URLs             |
 | OAuth client IDs and the `drive.appdata` scope                    | sign-in for existing installs                                 |
-| AMO URL `/addon/career-pocket/`                                   | the listing's slug hasn't changed yet                         |
 
 ## Remaining manual steps
 
@@ -122,8 +121,8 @@ are set. To replace the token later:
       source code.
 - [ ] Update the name (AppliCliq), summary, icon (`apps/extension/public/icon/128.png`) and
       screenshots.
-- [ ] Keep the slug `career-pocket` for now. When you change it, update `FIREFOX_URL` in
-      `apps/web/src/lib/config.ts` and the README links (AMO doesn't redirect old slugs).
+- [x] AMO slug changed to `applicliq` (https://addons.mozilla.org/en-US/firefox/addon/applicliq/);
+      `FIREFOX_URL` in `apps/web/src/lib/config.ts` and the README links updated.
 - [ ] Never change the add-on ID `career-pocket@career-pocket`.
 
 ### Other

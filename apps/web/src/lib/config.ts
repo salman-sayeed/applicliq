@@ -28,8 +28,7 @@ export type Store = {
   status: 'live' | 'coming-soon';
 };
 
-// The AMO slug is still career-pocket; the maintainer changes it on addons.mozilla.org first.
-const FIREFOX_URL = 'https://addons.mozilla.org/en-US/firefox/addon/career-pocket/';
+const FIREFOX_URL = 'https://addons.mozilla.org/en-US/firefox/addon/applicliq/';
 
 export const STORES: readonly Store[] = [
   {

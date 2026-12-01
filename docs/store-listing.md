@@ -91,6 +91,9 @@ takes the first five.
 440×280, no transparency, rendered from
 [scripts/screenshots/promo-tile.html](../scripts/screenshots/promo-tile.html) by the same script.
 
+**Large promo tile** (Edge, 1400×560): `store-screenshots/promo-tile-1400x560.png`, from
+[scripts/screenshots/promo-tile-large.html](../scripts/screenshots/promo-tile-large.html).
+
 ---
 
 ## Chrome Web Store
@@ -182,8 +185,8 @@ user's own Google Drive, and only after they sign in.
 
 ## Firefox Add-ons (AMO)
 
-The listing already exists (slug `career-pocket`, add-on ID `career-pocket@career-pocket`; neither
-changes). Upload each release as a new version of it (Developer Hub → Manage Status & Versions →
+The listing already exists: https://addons.mozilla.org/en-US/firefox/addon/applicliq/ (slug
+`applicliq`; the add-on ID stays `career-pocket@career-pocket` and never changes). Upload each release as a new version of it (Developer Hub → Manage Status & Versions →
 Upload New Version) with the `-firefox.zip` and the `-sources.zip`. The listing's name and text
 are edited separately under Edit Product Page: rename it to AppliCliq there.
 

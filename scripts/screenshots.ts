@@ -18,6 +18,7 @@
 //   store-screenshots/NN-<name>.png                 exactly 1280x800, light, for the stores
 //   store-screenshots/opera/NN-<name>.png           800x500 copies for Opera
 //   store-screenshots/promo-tile-440x280.png         Chrome's small promo tile (promo-tile.html)
+//   store-screenshots/promo-tile-1400x560.png        Edge's large promo tile (promo-tile-large.html)
 import { execFileSync } from 'node:child_process';
 import {
   cpSync,
@@ -820,6 +821,11 @@ try {
         await tile.goto(`file://${join(fixtures, 'promo-tile.html')}`);
         await settle(tile);
         await tile.screenshot({ path: join(OUT_STORE, 'promo-tile-440x280.png'), scale: 'css' });
+        // Edge's large promotional tile: 1400x560.
+        await tile.setViewportSize({ width: 1400, height: 560 });
+        await tile.goto(`file://${join(fixtures, 'promo-tile-large.html')}`);
+        await settle(tile);
+        await tile.screenshot({ path: join(OUT_STORE, 'promo-tile-1400x560.png'), scale: 'css' });
         await tile.close();
         console.log('  ✓ promo-tile');
       }

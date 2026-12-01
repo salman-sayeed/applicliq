@@ -234,7 +234,7 @@ pnpm screenshots    # site + store screenshots from demo data (re-run before eac
    (`career-pocket`), the Drive file (`career-pocket.json`, legacy `pocket-career.json`),
    `career-pocket:*` storage keys, notification IDs, the Web Lock name, the ICS UID suffix, the
    Firefox add-on ID (`career-pocket@career-pocket`), the Chrome `key` and the OAuth client IDs.
-   The AMO listing slug also still uses the old name for now.
+   The AMO listing slug is now `applicliq` (AMO doesn't redirect the old `career-pocket` URL).
 
 ## Job data model
 
