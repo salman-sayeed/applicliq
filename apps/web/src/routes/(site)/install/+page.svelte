@@ -31,10 +31,14 @@
   });
 
   /** Firefox and Safari visitors see their own card first; the Chromium guide follows. */
-  const onFirefox = $derived(detected === 'firefox' || detected === 'firefox-android');
+  const onFirefox = $derived(detected === 'firefox');
   const onSafari = $derived(detected === 'safari');
 
   const faq = [
+    {
+      q: 'Does it work on phones?',
+      a: 'Not yet. AppliCliq is a desktop browser extension for now.',
+    },
     {
       q: 'The browser warns about developer-mode extensions. Is that a problem?',
       a: 'No, that is normal for any extension loaded by hand rather than from a store. Close the message or choose to keep the extension; don’t turn developer mode off, or the browser disables AppliCliq.',
@@ -83,7 +87,7 @@
           Firefox
           {#if mine}<span class="text-accent ml-1 text-xs font-medium">Your browser</span>{/if}
         </h2>
-        <p class="text-ink-muted text-sm">Desktop and Android.</p>
+        <p class="text-ink-muted text-sm">Desktop.</p>
       </div>
     </div>
     <p class="text-ink-muted text-sm">

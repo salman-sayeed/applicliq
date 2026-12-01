@@ -14,7 +14,6 @@
 
 <p align="center">
   <a href="https://addons.mozilla.org/en-US/firefox/addon/career-pocket/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/firefox-dark.svg" /><img src="docs/readme/firefox-light.svg" alt="Firefox Add-ons: available" width="270" /></picture></a>
-  <a href="https://addons.mozilla.org/en-US/firefox/addon/career-pocket/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/firefox-android-dark.svg" /><img src="docs/readme/firefox-android-light.svg" alt="Firefox for Android: available" width="270" /></picture></a>
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/chrome-dark.svg" /><img src="docs/readme/chrome-light.svg" alt="Chrome Web Store: coming soon" width="270" /></picture>
   <br />
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/edge-dark.svg" /><img src="docs/readme/edge-light.svg" alt="Microsoft Edge Add-ons: coming soon" width="270" /></picture>

@@ -20,7 +20,6 @@ type Store = { id: string; name: string; icon: string; live: boolean };
 
 const STORES: Store[] = [
   { id: 'firefox', name: 'Firefox Add-ons', icon: 'firefoxbrowser', live: true },
-  { id: 'firefox-android', name: 'Firefox for Android', icon: 'firefoxbrowser', live: true },
   { id: 'chrome', name: 'Chrome Web Store', icon: 'googlechrome', live: false },
   { id: 'edge', name: 'Microsoft Edge Add-ons', icon: 'microsoftedge', live: false },
   { id: 'opera', name: 'Opera Add-ons', icon: 'opera', live: false },

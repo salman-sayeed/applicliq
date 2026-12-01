@@ -14,7 +14,7 @@ import safariIcon from './assets/stores/safari.svg';
 import braveIcon from './assets/stores/brave.svg';
 import { GITHUB_URL } from './links';
 
-export type StoreId = 'firefox' | 'firefox-android' | 'chrome' | 'edge' | 'opera' | 'safari';
+export type StoreId = 'firefox' | 'chrome' | 'edge' | 'opera' | 'safari';
 
 export type Store = {
   id: StoreId;
@@ -35,14 +35,6 @@ export const STORES: readonly Store[] = [
   {
     id: 'firefox',
     name: 'Firefox Add-ons',
-    icon: firefoxIcon,
-    color: '#ff7139',
-    url: FIREFOX_URL,
-    status: 'live',
-  },
-  {
-    id: 'firefox-android',
-    name: 'Firefox for Android',
     icon: firefoxIcon,
     color: '#ff7139',
     url: FIREFOX_URL,
