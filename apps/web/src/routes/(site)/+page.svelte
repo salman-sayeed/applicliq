@@ -40,7 +40,6 @@
 
   const storeFor: Partial<Record<DetectedBrowser, StoreId>> = {
     firefox: 'firefox',
-    'firefox-android': 'firefox-android',
     chrome: 'chrome',
     brave: 'chrome',
     edge: 'edge',
