@@ -78,21 +78,18 @@ Export everything as JSON (a full backup you can import again) or CSV for spread
 Free and open source (MIT): https://github.com/salman-sayeed/applicliq
 ```
 
-**Screenshots** (Chrome: 1280×800, up to 5; Firefox: any size; Edge: 1280×800, up to 10). Ready-made
-1280×800 PNGs of the dashboard are in [screenshots/store](screenshots/store) (fictional demo data,
-made with [screenshots/capture.mjs](screenshots/capture.mjs)). Suggested order:
-
-1. `popup.png`: the popup on a job posting with the fields filled in (a frame of the demo recording).
-2. `dashboard-list.png`: the list with the detail panel open.
-3. `dashboard-board.png`: the board.
-4. `dashboard-stats.png`: goals, streak and funnel.
-5. `settings-data.png`: sync, export and import.
+**Screenshots** (Chrome: 1280×800, up to 5; Firefox: any size; Edge: 1280×800, up to 10).
+Ready-made 1280×800 PNGs are in [store-screenshots](../store-screenshots), numbered in the
+suggested order, with a caption for each in
+[store-screenshots/captions.md](../store-screenshots/captions.md). They use fictional demo data and
+are made by `pnpm screenshots` (scripts/screenshots.ts); re-run it before each release. Chrome
+takes the first five.
 
 **Store icon:** `apps/extension/public/icon/128.png`.
 
-**Small promo tile** (Chrome, required; Edge too): `screenshots/store/promo-tile-440x280.png`,
-440×280, no transparency. Made from [screenshots/promo/tile.html](screenshots/promo/tile.html)
-(the render command is at the top of that file).
+**Small promo tile** (Chrome, required; Edge too): `store-screenshots/promo-tile-440x280.png`,
+440×280, no transparency, rendered from
+[scripts/screenshots/promo-tile.html](../scripts/screenshots/promo-tile.html) by the same script.
 
 ---
 
@@ -160,7 +157,7 @@ Chromium build without a `key`).
   **Category:** Productivity.
 - **Icon:** `apps/extension/public/icon/128.png`.
 - **Screenshots:** Opera wants 612×408 up to 800×600. Use the 800×500 copies in
-  [screenshots/store/opera](screenshots/store/opera) (same order as above).
+  [store-screenshots/opera](../store-screenshots/opera) (same order as above).
 - **Privacy policy / support:** https://applicliq.pages.dev/privacy and the GitHub issues page.
 - **Side panel:** Opera has no `sidePanel` API. The extension hides "Open in sidebar" there and
   uses the popup (`open-in.ts`); say so if a reviewer asks about the `sidePanel` permission.

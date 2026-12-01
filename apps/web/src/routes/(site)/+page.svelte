@@ -6,14 +6,9 @@
   import { detectBrowser, type DetectedBrowser } from '#lib/browser.ts';
   import StoreGrid from '#lib/StoreGrid.svelte';
   import SupportSection from '#lib/SupportSection.svelte';
-  import boardShot from '#lib/assets/screenshots/dashboard-board.webp';
-  import listShot from '#lib/assets/screenshots/dashboard-list.webp';
-  import statsShot from '#lib/assets/screenshots/dashboard-stats.webp';
-  import settingsShot from '#lib/assets/screenshots/settings-data.webp';
-  import sidebarShot from '#lib/assets/screenshots/extension-sidebar.webp';
-  import pickerShot from '#lib/assets/screenshots/extension-picker.webp';
-  import menuShot from '#lib/assets/screenshots/extension-menu.webp';
   import Screenshots from '#lib/Screenshots.svelte';
+  import ShotPicture from '#lib/ShotPicture.svelte';
+  import { shot } from '#lib/shots.ts';
   import saveVideoMp4 from '#lib/assets/screenshots/save-a-job.mp4';
   import saveVideoWebm from '#lib/assets/screenshots/save-a-job.webm';
   import savePoster from '#lib/assets/screenshots/save-a-job-poster.webp';
@@ -139,59 +134,96 @@
     },
   ];
 
-  // Captured with docs/screenshots/capture.mjs and capture-extension.mjs (fictional demo data),
-  // 2560×1600.
+  // Made with `pnpm screenshots` (scripts/screenshots.ts, fictional demo data), light and dark.
   const screenshots = [
     {
-      id: 'sidebar',
+      id: 'popup',
       label: 'Save a job',
-      src: sidebarShot,
-      alt: 'A job posting with the AppliCliq sidebar next to it: title, company, location, work type and salary already filled in from the page, and a note added.',
+      src: shot('popup-save-job'),
+      alt: 'A job posting with the AppliCliq popup open: title, company and location filled in from the page, and a Heads up note that the posting is 47 days old, shows no salary, and that you applied to this company recently.',
       caption:
-        'Open the sidebar on any posting: the details fill themselves in, and your draft is kept',
-    },
-    {
-      id: 'picker',
-      label: 'Pick from page',
-      src: pickerShot,
-      alt: 'Picking the location on a job posting for a Product Designer: the location is highlighted, with a label saying "Click to set Location · Esc to cancel", and the empty Location field in the sidebar.',
-      caption:
-        'Something missing? Click the target next to a field, then click the text on the page',
-    },
-    {
-      id: 'menu',
-      label: 'Right-click',
-      src: menuShot,
-      alt: 'The salary selected on a Data Engineer posting, with the right-click menu open at AppliCliq, then Set as Salary.',
-      caption: 'Or select text, right-click and choose Set as Title, Company, Location or Salary',
+        'One click on any posting: the details fill themselves in, with a heads-up if needed',
     },
     {
       id: 'list',
       label: 'List',
-      src: listShot,
+      src: shot('dashboard-list'),
       alt: 'The AppliCliq dashboard: a list of job applications with their status, location and salary, and the details of one job open in a side panel.',
       caption: 'Every application in one list, with the details a click away',
     },
     {
       id: 'board',
       label: 'Board',
-      src: boardShot,
+      src: shot('dashboard-board'),
       alt: 'The board view: job cards in Saved, Applied, Assessment, Interview and Offer columns, with salaries, tags and upcoming interview dates.',
       caption: 'Drag jobs across the board as they progress',
     },
     {
-      id: 'stats',
-      label: 'Stats',
-      src: statsShot,
-      alt: 'The stats view: daily, weekly and monthly goal rings, a streak, a heatmap of applications per day and an application funnel.',
+      id: 'goals',
+      label: 'Goals',
+      src: shot('goals'),
+      alt: 'The stats view: daily, weekly and monthly goal rings, the current streak, a heatmap of applications per day and an application funnel.',
       caption: 'Goals, streaks and where your applications lead',
     },
     {
-      id: 'sync',
-      label: 'Sync & data',
-      src: settingsShot,
-      alt: 'The Sync & data settings: Google Drive account, sync interval, export to JSON or CSV, and import.',
-      caption: 'Sync through your own Google Drive, export to JSON or CSV any time',
+      id: 'share',
+      label: 'Share card',
+      src: shot('share-card'),
+      alt: 'A share card image with this week’s numbers: applications sent, replies, interviews and the current streak. No company names.',
+      caption: 'A card of your numbers to share, never with company names',
+    },
+    {
+      id: 'features',
+      label: 'Settings',
+      src: shot('settings-features'),
+      alt: 'Settings, Features: a card for each optional feature (Import, Smart helpers, Insights, Encrypted sync, Resume match, Autofill, Gmail suggestions) with a switch.',
+      caption: 'Every extra is optional: turn on only what you want',
+    },
+  ];
+
+  // What 2.0 added, each with its screenshot.
+  const newIn2 = [
+    {
+      title: 'Import',
+      text: 'Bring your LinkedIn applications or any spreadsheet; map the columns, review, and undo in one click.',
+      src: shot('import-preview'),
+      alt: 'Settings, Import: a CSV file with its columns mapped to Company, Title, Date applied, Status, Link, Location and Notes, and a preview of the rows.',
+    },
+    {
+      title: 'Smart helpers',
+      text: 'Heads-up notes, duplicate spotting, follow-up templates and offers compared side by side.',
+      src: shot('offer-comparison'),
+      alt: 'Two job offers compared side by side: base pay per year and per month, bonus, equity, benefits, deadline, pros and cons.',
+    },
+    {
+      title: 'Insights',
+      text: 'Response rates and median reply times by source and work type, and a weekly recap.',
+      src: shot('insights'),
+      alt: 'The Insights view: response, interview and offer rates per source and work type, and the median time to a reply.',
+    },
+    {
+      title: 'Resume match',
+      text: 'See which required and nice-to-have skills your resume covers, worked out on your device.',
+      src: shot('sidebar-resume-match'),
+      alt: 'A job posting with the AppliCliq sidebar next to it, showing Resume match: the required skills found on the resume, the ones missing, and the nice-to-have ones.',
+    },
+    {
+      title: 'Autofill',
+      text: 'Fill application forms from your profile after a preview you can edit. You always submit yourself.',
+      src: shot('autofill-preview'),
+      alt: 'An application form with the AppliCliq popup showing the Autofill preview: name, email, phone, LinkedIn and other answers ready to fill.',
+    },
+    {
+      title: 'Gmail suggestions',
+      text: 'Open an interview invite or a rejection and update that job with one click. Only the open email is read.',
+      src: shot('gmail-suggestion'),
+      alt: 'An email inviting the reader to an interview, with an AppliCliq banner above it suggesting to move the job to Interview.',
+    },
+    {
+      title: 'Encrypted sync',
+      text: 'Encrypt what goes to your Google Drive with a passphrase only you know, plus a recovery code.',
+      src: shot('encryption-setup'),
+      alt: 'Settings, Sync and data, Encryption: the recovery code step of turning on encryption.',
     },
   ];
 
@@ -305,6 +337,29 @@
     </figure>
     <div class="mt-10">
       <Screenshots shots={screenshots} />
+    </div>
+  </section>
+
+  <section id="new" aria-labelledby="new-heading" class="mx-auto max-w-5xl scroll-mt-16 px-4 pb-20">
+    <p class="text-accent text-center text-sm font-medium">New in 2.0</p>
+    <h2
+      id="new-heading"
+      class="mt-2 text-center text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
+    >
+      More help with every step, still nothing uploaded
+    </h2>
+    <div class="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
+      {#each newIn2 as item (item.title)}
+        <figure>
+          <div class="border-line bg-surface-muted overflow-hidden rounded-xl border shadow-sm">
+            <ShotPicture src={item.src} alt={item.alt} />
+          </div>
+          <figcaption class="mt-3">
+            <h3 class="font-semibold">{item.title}</h3>
+            <p class="text-ink-muted mt-1 text-sm">{item.text}</p>
+          </figcaption>
+        </figure>
+      {/each}
     </div>
   </section>
 

@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+  A made-up email view for the Gmail suggestions screenshot in scripts/screenshots.ts. It keeps
+  the attributes Gmail suggestions reads (role="main", h2[data-thread-perm-id], [data-message-id],
+  [email][name], .a3s, the date tooltip), as in packages/core/src/gmail/__fixtures__/gmail-thread.html,
+  with a plain mail-client look of its own. The screenshot browser serves it at mail.google.com
+  (Playwright intercepts the request, nothing reaches Google) so the extension's content script
+  runs on it. {{msgId}} and {{legacyId}} encode the current time; {{date}} is its tooltip.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Interview invitation: Senior Frontend Engineer - Mail</title>
+    <style>
+      :root {
+        --bg: #f6f8fc;
+        --card: #fff;
+        --ink: #1f1f1f;
+        --text: #3c4043;
+        --muted: #5f6368;
+        --line: #e3e6ea;
+        --chip: #e8eef9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121418;
+          --card: #1c1f25;
+          --ink: #f1f3f4;
+          --text: #d5d8dc;
+          --muted: #9aa0a6;
+          --line: #2d313a;
+          --chip: #263042;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.55 ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        grid-template-rows: 60px 1fr;
+        height: 100vh;
+      }
+      .top {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 0 20px;
+      }
+      .brand {
+        font-size: 19px;
+        font-weight: 600;
+        color: var(--ink);
+        width: 190px;
+      }
+      .search {
+        flex: 0 1 620px;
+        background: var(--chip);
+        border-radius: 24px;
+        padding: 10px 18px;
+        color: var(--muted);
+      }
+      nav {
+        padding: 6px 12px;
+        font-size: 14px;
+      }
+      nav a {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 14px;
+        border-radius: 0 16px 16px 0;
+        color: var(--text);
+        text-decoration: none;
+      }
+      nav a.on {
+        background: var(--chip);
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .pane {
+        background: var(--card);
+        border-radius: 16px 0 0 0;
+        padding: 18px 30px;
+        overflow: hidden;
+      }
+      .ha {
+        padding-bottom: 6px;
+      }
+      h2 {
+        margin: 6px 0 14px;
+        font-size: 21px;
+        font-weight: 400;
+        color: var(--ink);
+      }
+      .msg {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      .from {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 600;
+        background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      }
+      h3 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .addr,
+      .to {
+        color: var(--muted);
+        font-weight: 400;
+        font-size: 12px;
+      }
+      .when {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .a3s {
+        padding: 14px 0 0 52px;
+        max-width: 720px;
+      }
+      .a3s p {
+        margin: 0 0 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <span class="brand">✉ Mail</span>
+      <div class="search">Search mail</div>
+    </div>
+    <nav role="navigation" aria-label="Labels">
+      <a href="#inbox" class="on"><span>Inbox</span><span>3</span></a>
+      <a href="#starred"><span>Starred</span></a>
+      <a href="#sent"><span>Sent</span></a>
+      <a href="#drafts"><span>Drafts</span></a>
+    </nav>
+    <div class="pane" role="main">
+      <div class="ha">
+        <h2 data-thread-perm-id="thread-f:{{msgId}}" data-legacy-thread-id="{{legacyId}}">
+          Interview invitation: Senior Frontend Engineer at Northwind Labs
+        </h2>
+      </div>
+      <div role="list">
+        <div
+          class="msg"
+          role="listitem"
+          data-message-id="#msg-f:{{msgId}}"
+          data-legacy-message-id="{{legacyId}}"
+        >
+          <div class="from">
+            <div class="avatar">M</div>
+            <div>
+              <h3>
+                <span email="mira@northwind.example" name="Mira Hoffmann">Mira Hoffmann</span>
+                <span class="addr">&lt;mira@northwind.example&gt;</span>
+              </h3>
+              <div class="to">to me</div>
+            </div>
+            <span class="when g3" role="gridcell" title="{{date}}">9:41 AM (12 minutes ago)</span>
+          </div>
+          <div class="ii gt">
+            <div class="a3s">
+              <p>Hi Alex,</p>
+              <p>
+                Thank you for applying for the <b>Senior Frontend Engineer</b> role at Northwind
+                Labs. We enjoyed reading your application and would like to invite you to an
+                interview with our design systems team.
+              </p>
+              <p>
+                Could you pick a 45-minute slot that works for you next week? We'll send a video
+                link once it's booked.
+              </p>
+              <p>Best,<br />Mira Hoffmann<br />Talent Partner, Northwind Labs</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

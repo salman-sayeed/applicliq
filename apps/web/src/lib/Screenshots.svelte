@@ -3,7 +3,10 @@
    * One screenshot at a time with named tabs above it. The pictures sit in a scroll-snap row,
    * so phones can swipe between them; a tab jumps straight to its picture (no animation).
    */
-  type Shot = { id: string; label: string; src: string; alt: string; caption: string };
+  import ShotPicture from './ShotPicture.svelte';
+  import type { ShotSources } from './shots.ts';
+
+  type Shot = { id: string; label: string; src: ShotSources; alt: string; caption: string };
   let { shots }: { shots: Shot[] } = $props();
 
   let current = $state(0);
@@ -97,15 +100,7 @@
         inert={current !== i}
         class="w-full shrink-0 snap-center"
       >
-        <img
-          src={shot.src}
-          alt={shot.alt}
-          width="2560"
-          height="1600"
-          loading={i === 0 || near ? 'eager' : 'lazy'}
-          decoding="async"
-          class="h-auto w-full"
-        />
+        <ShotPicture src={shot.src} alt={shot.alt} eager={i === 0 || near} />
       </div>
     {/each}
   </div>

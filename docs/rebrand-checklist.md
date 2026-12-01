@@ -128,6 +128,6 @@ are set. To replace the token later:
 
 ### Other
 
-- [ ] Re-capture store and site screenshots (`docs/screenshots/capture*.mjs`) so they show the new
-      name and logo.
+- [x] Re-capture store and site screenshots (`pnpm screenshots`) so they show the new name and
+      logo.
 - [ ] When Chrome Web Store / Edge listings go live, use the AppliCliq name and new icons.
