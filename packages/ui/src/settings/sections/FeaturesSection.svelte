@@ -24,17 +24,23 @@
     platform: SettingsPlatform;
     adapter: DashboardAdapter;
     /** Opens a feature's own settings page. */
-    onoptions?: (page: 'helpers' | 'notifications' | 'data' | 'resumes' | 'autofill') => void;
+    onoptions?: (
+      page: 'helpers' | 'notifications' | 'data' | 'resumes' | 'autofill' | 'gmail',
+    ) => void;
   } = $props();
 
   /** Where a feature's options live, if it has a page of them. */
   const OPTIONS: Partial<
-    Record<FeatureId, { page: 'helpers' | 'notifications' | 'resumes' | 'autofill'; label: string }>
+    Record<
+      FeatureId,
+      { page: 'helpers' | 'notifications' | 'resumes' | 'autofill' | 'gmail'; label: string }
+    >
   > = {
     smartHelpers: { page: 'helpers', label: 'Options and templates' },
     insights: { page: 'notifications', label: 'Weekly recap time' },
     resumeMatch: { page: 'resumes', label: 'Your resumes and skills to ignore' },
     autofill: { page: 'autofill', label: 'Your profile, saved answers and options' },
+    gmailSuggestions: { page: 'gmail', label: 'Which emails, sensitivity, banner or dot' },
   };
 
   function subValue(sub: SubToggle): boolean {
@@ -216,15 +222,15 @@
             </li>
           {/each}
         </ul>
-        {#if OPTIONS[feature.id] && onoptions && (OPTIONS[feature.id]!.page !== 'notifications' || platform.kind === 'extension')}
-          <button
-            type="button"
-            class="text-accent mt-3 text-xs font-medium hover:underline"
-            onclick={() => onoptions(OPTIONS[feature.id]!.page)}
-          >
-            {OPTIONS[feature.id]!.label} →
-          </button>
-        {/if}
+      {/if}
+      {#if on && OPTIONS[feature.id] && onoptions && (OPTIONS[feature.id]!.page !== 'notifications' || platform.kind === 'extension')}
+        <button
+          type="button"
+          class="text-accent mt-3 block text-xs font-medium hover:underline"
+          onclick={() => onoptions(OPTIONS[feature.id]!.page)}
+        >
+          {OPTIONS[feature.id]!.label} →
+        </button>
       {/if}
       {#if errors[feature.id]}
         <p role="alert" class="text-status-rejected mt-2 text-xs">{errors[feature.id]}</p>

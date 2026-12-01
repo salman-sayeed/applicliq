@@ -510,6 +510,13 @@
     </div>
   </header>
 
+  {#if prefs.feature('gmailSuggestions') && prefs.settings.gmail.display === 'dot'}
+    <!-- Loaded on demand: shows only on a Gmail tab with a suggestion waiting. -->
+    {#await import('./GmailSuggestion.svelte') then { default: GmailSuggestion }}
+      <GmailSuggestion />
+    {/await}
+  {/if}
+
   {#if syncLocked}
     <button
       type="button"

@@ -11,6 +11,13 @@
     { id: 'helpers', label: 'Smart helpers', reset: 'helpers', feature: 'smartHelpers' },
     { id: 'resumes', label: 'Resumes', reset: 'resumes', feature: 'resumeMatch' },
     { id: 'autofill', label: 'Autofill profile', feature: 'autofill', extensionOnly: true },
+    {
+      id: 'gmail',
+      label: 'Gmail suggestions',
+      reset: 'gmail',
+      feature: 'gmailSuggestions',
+      extensionOnly: true,
+    },
     { id: 'import', label: 'Import', feature: 'import' },
     { id: 'data', label: 'Sync & data', reset: 'sync' },
     { id: 'about', label: 'About' },
@@ -38,6 +45,7 @@
   import AutomationSection from './sections/AutomationSection.svelte';
   import DataSection from './sections/DataSection.svelte';
   import FeaturesSection from './sections/FeaturesSection.svelte';
+  import GmailSection from './sections/GmailSection.svelte';
   import GoalsSection from './sections/GoalsSection.svelte';
   import HelpersSection from './sections/HelpersSection.svelte';
   import JobPagesSection from './sections/JobPagesSection.svelte';
@@ -319,6 +327,21 @@
                   Could not load the Autofill settings. Reload and try again.
                 </p>
               {/await}
+            {/if}
+          {:else if section === 'gmail'}
+            {#if featureOff}
+              <p class="bg-surface-muted my-3 rounded-md px-3 py-2 text-sm">
+                Gmail suggestions are turned off.
+                <button
+                  type="button"
+                  class="text-accent font-medium hover:underline"
+                  onclick={() => (section = 'features')}
+                >
+                  Turn them on in Features
+                </button>
+              </p>
+            {:else}
+              <GmailSection {settings} {save} />
             {/if}
           {:else if section === 'import'}
             {#if featureOff}

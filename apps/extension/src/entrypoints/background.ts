@@ -18,6 +18,12 @@ import {
   forgetTab,
   handleAutofillMessage,
 } from '@/lib/autofill-background';
+import {
+  forgetGmailTab,
+  handleGmailMessage,
+  purgeGmailHandled,
+  syncGmailScript,
+} from '@/lib/gmail-background';
 import { applyOpenIn, toggleSidebar } from '@/lib/open-in';
 import { setPendingLink } from '@/lib/pending-link';
 import { setTabDraftField } from '@/lib/tab-draft';
@@ -121,6 +127,7 @@ export default defineBackground(() => {
     void drafts.purgeExpired().catch(() => {});
     void reconcilePageBadge();
     void reconcileFeaturePermissions().catch(() => {});
+    void purgeGmailHandled();
     void refresh({ ghost: true });
     void syncAndRefresh();
   };
@@ -155,6 +162,19 @@ export default defineBackground(() => {
     });
   });
 
+  // Gmail suggestions: the Gmail page script (when the feature is on and allowed) and its
+  // messages, from the Gmail tab or the popup.
+  void syncGmailScript();
+  browser.runtime.onMessage.addListener((message: unknown, sender) => {
+    if (sender.id !== browser.runtime.id) return;
+    const m = message as BackgroundMessage;
+    if (typeof m?.type !== 'string' || !m.type.startsWith('applicliq:gmail-')) return;
+    return handleGmailMessage(m as Parameters<typeof handleGmailMessage>[0], sender, () => {
+      void refresh();
+      syncSoon();
+    });
+  });
+
   browser.runtime.onMessage.addListener((message: unknown, sender) => {
     if (sender.id !== browser.runtime.id) return;
     const m = message as BackgroundMessage;
@@ -162,6 +182,7 @@ export default defineBackground(() => {
       void refresh();
       void repo.getSettings().then((s) => applyOpenIn(s.jobPages.openIn));
       void syncAutofillButton();
+      void syncGmailScript();
       syncSoon();
     } else if (m?.type === 'applicliq:picked') {
       // From the picker in the page's top frame; the tab's URL keys the draft.
@@ -198,13 +219,14 @@ export default defineBackground(() => {
   browser.permissions.onAdded.addListener(() => {
     void reconcilePageBadge();
     void syncAutofillButton();
+    void syncGmailScript();
   });
   browser.permissions.onRemoved.addListener(() => {
     void reconcilePageBadge();
     // Features whose permissions were taken away in the browser's settings turn off too.
     void reconcileFeaturePermissions()
       .catch(() => {})
-      .then(() => syncAutofillButton());
+      .then(() => Promise.all([syncAutofillButton(), syncGmailScript()]));
   });
 
   // Tab URLs are only visible with the optional all-sites permission (the page badge setting),
@@ -216,7 +238,10 @@ export default defineBackground(() => {
     // A tab whose form AppliCliq filled loaded a new page: the confirmation page?
     if (change.status === 'complete') void checkTabForConfirmation(tabId);
   });
-  browser.tabs.onRemoved.addListener((tabId) => void forgetTab(tabId));
+  browser.tabs.onRemoved.addListener((tabId) => {
+    void forgetTab(tabId);
+    void forgetGmailTab(tabId);
+  });
 });
 
 /** If the popup couldn't open, a badge asks the user to click it to finish. */

@@ -381,6 +381,52 @@ export function createJobRepository(db: AppliCliqDB, now: () => number = Date.no
     },
 
     /**
+     * Gmail suggestions → Yes: sets the status (and an interview or follow-up date) with a
+     * history entry marked `via: 'email'`, dated when the email arrived (kept between the job's
+     * last change and now). Returns the job as it was, for Undo (`revertJob`).
+     */
+    async updateJobFromEmail(
+      id: string,
+      update: { status: JobStatus; emailAt: number; interviewAt?: number; followUpAt?: number },
+    ): Promise<{ before: Job; after: Job }> {
+      return db.transaction('rw', db.jobs, async () => {
+        const current = await db.jobs.get(id);
+        if (!current || !isLiveJob(current)) throw new Error(`Job not found: ${id}`);
+        const at = Math.max(now(), current.updatedAt + 1);
+        const last = current.history[current.history.length - 1]?.at ?? current.createdAt;
+        const emailAt = Number.isFinite(update.emailAt)
+          ? Math.min(Math.max(update.emailAt, last), at)
+          : at;
+        const next: Job = { ...current, updatedAt: at };
+        if (update.status !== current.status) {
+          next.status = update.status;
+          next.history = [...current.history, { status: update.status, at: emailAt, via: 'email' }];
+        }
+        if (update.interviewAt !== undefined) next.interviewAt = update.interviewAt;
+        if (update.followUpAt !== undefined) next.followUpAt = update.followUpAt;
+        await db.jobs.put(next);
+        return { before: current, after: next };
+      });
+    },
+
+    /**
+     * Undo for an edit: puts back `previous` (a live job as it was), dated after the current
+     * version so the undo also wins when synced. Does nothing if the job was deleted since.
+     */
+    async revertJob(previous: Job): Promise<Job | undefined> {
+      return db.transaction('rw', db.jobs, async () => {
+        const current = await db.jobs.get(previous.id);
+        if (!current || !isLiveJob(current)) return undefined;
+        const reverted: Job = {
+          ...previous,
+          updatedAt: Math.max(now(), current.updatedAt + 1),
+        };
+        await db.jobs.put(reverted);
+        return reverted;
+      });
+    },
+
+    /**
      * Replaces a live job with a tombstone (`{ id, deletedAt }` only).
      * Returns false if there was no live job with that id.
      */

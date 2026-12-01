@@ -472,6 +472,50 @@ describe('exportJSON / importJSON', () => {
   });
 });
 
+describe('updateJobFromEmail / revertJob', () => {
+  it('sets the status with a history entry marked from email, dated when it arrived', async () => {
+    const job = await repo().addJob(input({ status: 'applied' }));
+    clock = 50_000;
+    const { before, after } = await repo().updateJobFromEmail(job.id, {
+      status: 'interview',
+      emailAt: 20_000,
+      interviewAt: 90_000,
+    });
+    expect(before).toEqual(job);
+    expect(after.status).toBe('interview');
+    expect(after.interviewAt).toBe(90_000);
+    expect(after.updatedAt).toBe(50_000);
+    expect(after.history.at(-1)).toEqual({ status: 'interview', at: 20_000, via: 'email' });
+    // Survives a round trip through export / import validation.
+    const exported = JSON.parse(await repo().exportJSON());
+    expect(exported.records[0].history.at(-1).via).toBe('email');
+  });
+
+  it('keeps the history in order and never in the future', async () => {
+    const job = await repo().addJob(input({ status: 'applied' }));
+    clock = 5_000;
+    const early = await repo().updateJobFromEmail(job.id, { status: 'rejected', emailAt: 10 });
+    expect(early.after.history.at(-1)!.at).toBe(1_000);
+    const job2 = await repo().addJob(input({ url: 'https://jobs.test/2', status: 'applied' }));
+    const late = await repo().updateJobFromEmail(job2.id, { status: 'rejected', emailAt: 99_999 });
+    expect(late.after.history.at(-1)!.at).toBe(late.after.updatedAt);
+  });
+
+  it('undoes by putting the old version back, dated after the change', async () => {
+    const job = await repo().addJob(input({ status: 'applied' }));
+    clock = 2_000;
+    const { before } = await repo().updateJobFromEmail(job.id, {
+      status: 'rejected',
+      emailAt: 1_500,
+    });
+    clock = 3_000;
+    const reverted = await repo().revertJob(before);
+    expect(reverted).toMatchObject({ status: 'applied', history: job.history, updatedAt: 3_000 });
+    await repo().deleteJob(job.id);
+    expect(await repo().revertJob(before)).toBeUndefined();
+  });
+});
+
 describe('restoreJob', () => {
   it('undoes a delete, dated after the tombstone so it also wins a sync', async () => {
     const job = await repo().addJob(input({ tags: ['x'] }));

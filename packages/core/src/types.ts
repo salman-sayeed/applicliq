@@ -22,7 +22,11 @@ export type Salary = {
   period?: SalaryPeriod;
 };
 
-export type StatusChange = { status: JobStatus; at: number };
+/**
+ * One status change. `via: 'email'`: the user accepted a Gmail suggestion, and `at` is when the
+ * email arrived (nothing else about the email is kept).
+ */
+export type StatusChange = { status: JobStatus; at: number; via?: 'email' };
 
 /** Offer pay is compared per month and per year only. */
 export type OfferPeriod = 'month' | 'year';

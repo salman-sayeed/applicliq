@@ -49,6 +49,11 @@
   every value first (editable; guesses marked "Suggested"), Undo puts the form back, and the
   confirmation page offers "Mark as applied?". Never submits a form, never touches CAPTCHAs,
   hidden fields or file uploads. The profile stays in your browser unless you choose to sync it.
+- Gmail suggestions (off by default, Settings → Features): open a rejection, interview invite,
+  assessment or offer in Gmail and a small banner offers to update the matching saved job ("Looks
+  like a rejection from Northwind · Frontend Engineer. Mark as Rejected?"), with Undo. Only the
+  email you open is read, in the page, on your device: no Gmail API, nothing stored or sent, and
+  nothing changes until you click. Asks for access to mail.google.com only. English emails for now.
 - Import your history: LinkedIn applications (from LinkedIn's data export) or any CSV from a
   spreadsheet, Notion, Huntr or Teal, with column matching, duplicate checks and undo.
 - Encrypted sync (optional): your data is encrypted with a passphrase on your device before it
