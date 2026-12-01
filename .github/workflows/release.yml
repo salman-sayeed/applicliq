@@ -2,6 +2,8 @@ name: Release
 
 # Push a version tag to publish a release:
 #   git tag v1.2.3 && git push origin v1.2.3
+# A tag with "-rc" or "-beta" (v2.0.0-rc.1, v2.0.0-beta.2) makes a pre-release for testing: it is
+# never marked latest, so the site's releases/latest/download links keep the last stable build.
 # The tag sets the extension version; Chrome, Edge and Firefox zips (plus the Firefox sources zip
 # that addons.mozilla.org asks for, an Edge Add-ons upload without the pinned key, and the Chrome
 # zip again as applicliq-chromium.zip for the website's manual install guide, and the Firefox zip as
@@ -9,7 +11,7 @@ name: Release
 
 on:
   push:
-    tags: ['v*.*.*']
+    tags: ['v*.*.*', 'v*.*.*-*']
 
 permissions:
   contents: write
@@ -43,14 +45,24 @@ jobs:
 
       - name: Set the extension version from the tag
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          if ! [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,3}$ ]]; then
-            echo "::error::Tag $GITHUB_REF_NAME is not a browser extension version (like v1.2.3)."
+          # FULL_VERSION is the tag without its "v" (2.0.0-rc.1). Browsers only take numbers, so
+          # WXT puts 2.0.0 in the manifest (and 2.0.0-rc.1 as Chrome's version_name) and names the
+          # zips with VERSION (2.0.0).
+          FULL_VERSION="${GITHUB_REF_NAME#v}"
+          if ! [[ "$FULL_VERSION" =~ ^[0-9]+(\.[0-9]+){1,3}(-(rc|beta)(\.[0-9]+)?)?$ ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME is not a version like v1.2.3, v1.2.3-rc.1 or v1.2.3-beta.1."
             exit 1
           fi
+          VERSION="${FULL_VERSION%%-*}"
+          PRERELEASE=false
+          if [[ "$FULL_VERSION" == *-rc* || "$FULL_VERSION" == *-beta* ]]; then PRERELEASE=true; fi
           cd apps/extension
-          npm pkg set version="$VERSION"
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          npm pkg set version="$FULL_VERSION"
+          {
+            echo "VERSION=$VERSION"
+            echo "FULL_VERSION=$FULL_VERSION"
+            echo "PRERELEASE=$PRERELEASE"
+          } >> "$GITHUB_ENV"
 
       - name: Build zips
         working-directory: apps/extension
@@ -69,12 +81,34 @@ jobs:
           cp ".output/applicliq-$VERSION-firefox.zip" .output/applicliq-firefox.zip
           mv "$RUNNER_TEMP/applicliq-$VERSION-edge-store.zip" .output/
           ls -l .output/*.zip
+          # Firefox Add-ons review needs the sources zip; fail early if WXT didn't make it.
+          for f in applicliq-chromium.zip applicliq-firefox.zip "applicliq-$VERSION-sources.zip"; do
+            test -f ".output/$f" || { echo "::error::Missing .output/$f"; exit 1; }
+          done
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          # The "## <version>" section, up to the next "## " heading. Empty if there is none.
+          awk -v v="## $VERSION" '$0 == v { on = 1; next } on && /^## / { exit } on' CHANGELOG.md \
+            > "$RUNNER_TEMP/notes.md"
+          wc -l "$RUNNER_TEMP/notes.md"
 
       - name: Publish the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          FLAGS=()
+          if [[ "$PRERELEASE" == true ]]; then
+            FLAGS+=(--prerelease --latest=false)
+          else
+            FLAGS+=(--latest)
+          fi
+          if [[ -s "$RUNNER_TEMP/notes.md" ]]; then
+            FLAGS+=(--notes-file "$RUNNER_TEMP/notes.md")
+          else
+            FLAGS+=(--generate-notes)
+          fi
           gh release create "$GITHUB_REF_NAME" apps/extension/.output/*.zip \
-            --title "AppliCliq $VERSION" \
-            --generate-notes \
-            --verify-tag
+            --title "AppliCliq $FULL_VERSION" \
+            --verify-tag \
+            "${FLAGS[@]}"

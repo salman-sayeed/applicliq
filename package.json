@@ -1,6 +1,6 @@
 {
   "name": "applicliq",
-  "version": "0.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Free, open-source, lightweight job application tracker: browser extension + static dashboard. Your data stays local and in your own Google Drive.",
   "license": "MIT",

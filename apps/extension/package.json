@@ -1,6 +1,6 @@
 {
   "name": "@applicliq/extension",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Track job applications from any job posting. Local-first, synced to your own Google Drive.",
   "license": "MIT",
