@@ -1,7 +1,7 @@
 # Store listings
 
-Copy-ready text for the Chrome Web Store (also used for Microsoft Edge Add-ons) and
-addons.mozilla.org (AMO). Upload the zips that the release workflow attaches to each GitHub
+Copy-ready text for the Chrome Web Store (also used for Microsoft Edge Add-ons and Opera
+add-ons) and addons.mozilla.org (AMO). Upload the zips that the release workflow attaches to each GitHub
 Release (see [Releasing](../CONTRIBUTING.md#releasing)).
 
 Links used below:
@@ -16,55 +16,60 @@ Links used below:
 
 **Name:** AppliCliq
 
-**Short description** (Chrome: max 132 characters; this is 115):
+**Short description** (Chrome and Edge: max 132 characters; this is 132):
 
-> Save job postings from any site in one click and track every application. Private, free,
-> and synced to your own Drive.
+> Save jobs from any site in one click and track every application. Autofill, resume match, Gmail updates. Free, private, open source.
 
 **Category:** Chrome: **Productivity** (Workflow & Planning). Firefox: **Productivity**.
 
-**Full description:**
+**Full description** (Chrome: max 16,000 characters; Edge: 250 to 10,000; this is 3,933):
 
 ```text
-AppliCliq is a free, open-source job application tracker that lives in your browser.
+AppliCliq is a free, open-source job application tracker that lives in your browser. Save a job in one click, follow it from Saved to Offer, and keep everything on your own device.
 
 SAVE JOBS FROM ANY SITE
-Open a job posting and click the AppliCliq icon (or press Alt+Shift+S). The title, company,
-location, salary and work type are filled in from the page, with special support for LinkedIn,
-Indeed, Glassdoor, Greenhouse, Lever, Workday, Wellfound and BDJobs. Already saved it? Career
-Pocket tells you, so you never apply twice.
+• Click the AppliCliq icon on a job posting (or press Alt+Shift+S): the title, company, location, salary and work type fill themselves in
+• Built-in support for LinkedIn, Indeed, Glassdoor, Greenhouse, Lever, Workday, Wellfound and BDJobs, and most other job sites read through their page data
+• Open it as a popup or in the side panel, which follows you as you switch tabs
+• Something not picked up right? "Pick from page" lets you click the text you want, or select text and right-click "Set as Title / Company / …"
+• Right-click a link to save the job behind it
+• A small badge tells you when you've already saved a job, so you never apply twice
 
 TRACK EVERY APPLICATION
-• Move jobs from Saved to Applied, Assessment, Interview and Offer in a list or on a board
-• Notes, tags, contacts, résumé version and a copy of the job description
-• Interview and follow-up dates with reminders (and calendar files to add them to your calendar)
+• Saved, Applied, Assessment, Interview, Offer, Rejected, Ghosted and Withdrawn, in a sortable list or a drag-and-drop board
+• Notes, tags, contacts, the resume you sent and a copy of the job description
+• Interview and follow-up dates with reminders, and calendar files for your own calendar
 • Jobs with no reply are marked "ghosted" automatically after a few weeks (you choose when)
 • Daily and weekly goals, streaks and a funnel of where your applications end up
+• Rename statuses, hide the ones you don't use, and pick your theme, accent colour and density
 
-SMART HELPERS AND INSIGHTS (worked out on your device)
-• A "Heads up" note on old or closed postings, missing salaries and companies you applied to
-  recently
-• The same job saved from two sites is spotted, and merged with one click
-• Follow-up messages from templates, and a list of applications waiting on one
-• Offers side by side, with a reminder the day before each deadline
-• Response rates and reply times by source and work type, a weekly recap, and a shareable card
-  of your numbers (never company names)
-• Autofill (optional): fill Greenhouse, Lever, Ashby, Google Forms and Microsoft Forms
-  applications from your profile after a preview, with undo. Never submits forms
-• Gmail suggestions (optional): open a rejection or an interview invite in Gmail and AppliCliq
-  offers to update that job. Only the email you open is read, on your device; nothing changes
-  until you click
-• Resume match: paste your resume and see which skills a job asks for are on it and which are
-  missing, required or nice to have. No AI, nothing uploaded; resumes stay in your browser unless
-  you choose to sync them
+BRING YOUR HISTORY
+Import the jobs you applied to on LinkedIn, or any spreadsheet (CSV) from Excel, Google Sheets, Notion, Huntr or Teal. Columns are matched for you, duplicates are caught, and one click undoes an import.
+
+SMART HELPERS (worked out on your device)
+• Heads up: a note on old or closed postings, missing salaries and companies you applied to recently
+• The same job saved from two sites is spotted and merged with one click
+• Follow-up messages from your own templates, and a list of applications waiting on one
+• Offers side by side (pay per month or year, bonus, equity, benefits, pros and cons), with a reminder before each deadline
+
+RESUME MATCH
+Paste your resume and see which skills a job asks for are on it, and which are missing, required or nice to have. No AI and no score: it compares the words on your device, and nothing is uploaded. Keep several resumes and link each application to the one you sent.
+
+AUTOFILL (optional)
+Fill applications on Greenhouse, Lever, Ashby, Google Forms and Microsoft Forms from your profile and saved answers. You see a preview first, can change anything, and can undo. AppliCliq never submits a form, never touches CAPTCHAs or file uploads, and never stores diversity (EEO) answers.
+
+STATUS UPDATES FROM GMAIL (optional, off by default)
+Open a rejection, an interview invite or an assessment in Gmail and AppliCliq offers to update the matching job. Only the one email you have open is read, on your device. Nothing is stored or sent, and nothing changes until you click.
+
+INSIGHTS
+Response rates and reply times by source and work type, a weekly recap, and a card of your numbers you can share (never company names).
 
 PRIVATE BY DESIGN
 • No account, no server, no ads, no tracking or analytics
-• Your jobs are stored in your browser
-• Optional: sign in with Google to back up and sync through a hidden folder in your own Google
-  Drive. AppliCliq can only see that folder, never your other files.
-• Optional encrypted sync: your data is encrypted with your own passphrase before it reaches
-  Drive, so only your devices can read it
+• Your jobs are stored in your browser and everything works offline
+• Optional: sign in with Google to back up and sync through a hidden folder in your own Google Drive. AppliCliq can only see that folder, never your other files
+• Optional encrypted sync: your data is encrypted with your own passphrase before it reaches Drive, with a recovery code in case you forget it
+• Optional features ask for extra browser permissions only when you turn them on, and give them back when you turn them off
 • Use the same data on any computer at https://applicliq.pages.dev
 
 YOURS TO KEEP
@@ -146,13 +151,48 @@ Same text and answers. Upload the `-edge-store.zip`. After the first upload, add
 
 ---
 
+## Opera add-ons
+
+Submit at https://addons.opera.com/developer/ (free). Upload the release's `-edge-store.zip` (the
+Chromium build without a `key`).
+
+- **Text:** the shared name, summary (the short description) and full description above.
+  **Category:** Productivity.
+- **Icon:** `apps/extension/public/icon/128.png`.
+- **Screenshots:** Opera wants 612×408 up to 800×600. Use the 800×500 copies in
+  [screenshots/store/opera](screenshots/store/opera) (same order as above).
+- **Privacy policy / support:** https://applicliq.pages.dev/privacy and the GitHub issues page.
+- **Side panel:** Opera has no `sidePanel` API. The extension hides "Open in sidebar" there and
+  uses the popup (`open-in.ts`); say so if a reviewer asks about the `sidePanel` permission.
+- **Sign-in:** Opera supports `identity.launchWebAuthFlow`. Once the item exists, add its
+  `https://<opera-extension-id>.chromiumapp.org/` redirect URI to the Web client.
+- **Source code:** Opera's review rules ask for readable code; the bundle is minified. Paste
+  this in the notes for the reviewer:
+
+```text
+The package is built and minified with WXT/Vite from open-source TypeScript and Svelte.
+Source: https://github.com/salman-sayeed/applicliq (tag v<version>); the same sources are attached
+to that release as applicliq-<version>-sources.zip.
+
+Build: Node.js 22, pnpm 10.28.2.
+  pnpm install --frozen-lockfile
+  WXT_STORE_BUILD=true WXT_GOOGLE_CLIENT_ID_WEB=<client id> pnpm --filter @applicliq/extension build:edge
+Output: apps/extension/.output/edge-mv3. No remote code; nothing is sent anywhere except the
+user's own Google Drive, and only after they sign in.
+```
+
+---
+
 ## Firefox Add-ons (AMO)
 
-**Summary** (max 250 characters):
+The listing already exists (slug `career-pocket`, add-on ID `career-pocket@career-pocket`; neither
+changes). Upload each release as a new version of it (Developer Hub → Manage Status & Versions →
+Upload New Version) with the `-firefox.zip` and the `-sources.zip`. The listing's name and text
+are edited separately under Edit Product Page: rename it to AppliCliq there.
 
-> Save job postings from any site in one click and track every application from saved to offer.
-> Reminders, goals and stats. Private and free: no account, no tracking; optional sync to your
-> own Google Drive.
+**Summary** (max 250 characters; this is 238):
+
+> Save jobs from any site in one click and track every application from saved to offer. Reminders, insights, resume match, autofill and Gmail status updates. Private and free: no account, no tracking; optional sync to your own Google Drive.
 
 **Description:** the full description above (AMO accepts the same text; bullets can stay).
 
