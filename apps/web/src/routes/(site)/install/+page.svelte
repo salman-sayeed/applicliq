@@ -68,9 +68,10 @@
 </script>
 
 <Seo
-  title="Install AppliCliq · Chrome, Brave, Edge, Opera, Vivaldi, Arc"
-  description="Install the AppliCliq extension in Chrome, Brave, Edge, Opera, Vivaldi, Arc or any Chromium browser from the latest release, or get it from Firefox Add-ons."
+  title="Install AppliCliq: Firefox, Chrome, Edge, Brave, Opera"
+  description="Get AppliCliq from Firefox Add-ons, or install it in Chrome, Brave, Edge, Opera, Vivaldi, Arc or any Chromium browser from the latest release."
   path="/install"
+  crumbs={[{ name: 'Install', path: '/install' }]}
 />
 
 {#snippet firefoxCard(mine: boolean)}
@@ -125,7 +126,9 @@
     </div>
     <p class="text-ink-muted text-sm">
       Safari needs an App Store release. Until then, the
-      <a href={resolve('/app')} class="text-accent hover:underline">web dashboard</a> works in Safari.
+      <a href={resolve('/app')} class="text-accent underline underline-offset-2 hover:decoration-2">
+        web dashboard
+      </a> works in Safari.
     </p>
   </section>
 {/snippet}
@@ -161,7 +164,11 @@
         <h3 class="font-semibold">Download applicliq-chromium.zip</h3>
         <p class="text-ink-muted mt-1 text-sm">
           The newest build, from the
-          <a href="{GITHUB_URL}/releases/latest" rel="external" class="text-accent hover:underline">
+          <a
+            href="{GITHUB_URL}/releases/latest"
+            rel="external"
+            class="text-accent underline underline-offset-2 hover:decoration-2"
+          >
             latest GitHub release
           </a>.
         </p>
@@ -274,7 +281,11 @@
     <h2 id="update-title" class="text-xl font-semibold tracking-tight">How to update</h2>
     <ol class="text-ink-muted mt-4 list-decimal space-y-2 pl-5 text-sm">
       <li>
-        <a href={CHROMIUM_ZIP_URL} rel="external" class="text-accent hover:underline">
+        <a
+          href={CHROMIUM_ZIP_URL}
+          rel="external"
+          class="text-accent underline underline-offset-2 hover:decoration-2"
+        >
           Download the newest zip
         </a> and unzip it.
       </li>
@@ -312,6 +323,15 @@
         </details>
       {/each}
     </div>
+    <p class="text-ink-muted mt-4 text-sm">
+      More about price, data and sync in the
+      <a
+        href={resolve('/(site)/faq')}
+        class="text-accent underline underline-offset-2 hover:decoration-2"
+      >
+        FAQ
+      </a>.
+    </p>
   </section>
 
   <div class="border-line mt-14 grid gap-3 border-t pt-10 sm:grid-cols-2">

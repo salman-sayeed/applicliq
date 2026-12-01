@@ -57,6 +57,7 @@ docs/gmail-testing.md   Gmail suggestions manual checklist (test emails to send 
 docs/amo-permissions.md why the optional mail.google.com permission exists (Firefox reviewer notes)
 docs/google-setup.md    creating the OAuth client IDs (env vars in apps/extension/.env, apps/web/.env)
 docs/store-listing.md   Chrome Web Store / Edge / AMO listing text, permission justifications
+docs/seo-checklist.md   Search Console / Bing, listing keywords, launch checklist, compare TODOs
 .github/workflows/      ci.yml (format, lint, typecheck, test, build on PRs and main);
                         release.yml (on a v* tag: zips for Chrome, Edge, Firefox + sources zip,
                         plus applicliq-chromium.zip / applicliq-firefox.zip, attached to a GitHub
@@ -93,6 +94,11 @@ redirect-site/          `_redirects` deployed to the old career-pocket Pages pro
     src/lib/google-auth.ts  Google Identity Services token client (loaded only on /app)
     src/lib/sync.svelte.ts  IndexedDB repo, dashboard adapter, sync runner + triggers
     static/_headers     Cloudflare headers; the CSP is a meta tag from vite.config.ts
+    src/lib/seo.ts      JSON-LD (SoftwareApplication, Person, FAQPage, BreadcrumbList); Seo.svelte
+                        renders title/description/canonical/OG/Twitter + JSON-LD on every public page
+    src/lib/pages.ts    public paths from routes/(site) (sitemap.xml); llms.txt is a route too
+    src/lib/compare.ts  /compare/[product] data (facts from public sites, LAST_CHECKED, TODO(verify))
+    src/lib/faq.ts      /faq questions (also its FAQPage JSON-LD)
 packages/
   core/                 domain logic, NO UI code
     src/types.ts        Job model, statuses, tombstones
@@ -214,8 +220,10 @@ pnpm screenshots    # site + store screenshots from demo data (re-run before eac
    network; sync is a background reconciliation that may fail without losing data.
 5. **Privacy: never send user data anywhere except the user's own Google Drive.** No telemetry, no
    analytics, no third-party APIs, no remote logging, no remote fonts/scripts. Scrapers read the
-   current page only and never make network requests. The one remote script is Google Identity
-   Services, loaded on the web app's /app page only, for sign-in.
+   current page only and never make network requests. The remote scripts are Google Identity
+   Services, loaded on the web app's /app page only, for sign-in, and Cloudflare Web Analytics
+   (cookieless visit counts) on the website's public pages only: never on /app, never in the
+   extension (privacy policy, "Third parties").
 6. `packages/core` contains no UI code and no framework imports (no Svelte, no DOM rendering).
    Platform-specific bits (e.g. getting an OAuth token) are injected by the apps.
 7. Request the minimum extension permissions; add one only when a feature needs it.

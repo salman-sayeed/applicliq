@@ -1,0 +1,4 @@
+Company,Job title,Job link,Location,Work type,Status,Date applied,Salary,Source,Resume,Contact name,Contact email,Follow-up date,Interview date,Notes,Tags
+Example Co,Frontend Developer,https://example.com/jobs/frontend-developer,"Dhaka, Bangladesh",Hybrid,Applied,2026-11-24,BDT 80000-100000 per month,LinkedIn,Frontend v2,Jane Doe,jane@example.com,2026-12-01,,Referred by a former colleague,"react, priority"
+Sample Ltd,Product Designer,https://example.org/careers/product-designer,Remote,Remote,Interview,2026-11-18,$70000-$85000 per year,Company site,,,,,2026-12-03 14:00,Portfolio review in round two,design
+Demo Inc,Data Analyst,https://example.net/careers/data-analyst,"Chittagong, Bangladesh",On-site,Saved,,,Bdjobs,,,,,,Apply before the deadline,

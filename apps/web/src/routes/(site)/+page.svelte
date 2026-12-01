@@ -1,5 +1,7 @@
 <script lang="ts">
   import Seo from '#lib/Seo.svelte';
+  import { person, softwareApplication } from '#lib/seo.ts';
+  import { SITE_URL } from '#lib/links.ts';
   import { resolve } from '$app/paths';
   import { GITHUB_URL } from '#lib/links.ts';
   import { MANUAL_BROWSERS, STORES, storeById, type StoreId } from '#lib/config.ts';
@@ -16,6 +18,15 @@
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
+
+  const website = {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: 'AppliCliq',
+    url: `${SITE_URL}/`,
+    inLanguage: 'en',
+    publisher: { '@id': person['@id'] },
+  };
 
   // The demo's sources are attached only when it nears the viewport, so the page loads just the
   // poster. With reduced motion it waits for the play button instead of autoplaying.
@@ -129,7 +140,7 @@
     },
     {
       title: 'Offline and open source',
-      text: 'Everything works offline and syncs later. Free forever, MIT licensed, no analytics, no ads.',
+      text: 'Everything works offline and syncs later. Free forever, MIT licensed, no analytics in the app, no ads.',
       icon: 'M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12',
     },
   ];
@@ -227,6 +238,39 @@
     },
   ];
 
+  const learnMore = [
+    {
+      href: resolve('/(site)/guides/how-to-track-job-applications'),
+      title: 'How to track job applications',
+      text: 'What to record, which statuses to use, and when to follow up.',
+    },
+    {
+      href: resolve('/(site)/job-application-tracker-template'),
+      title: 'Free tracker template',
+      text: 'A CSV for Excel or Google Sheets, with every column explained.',
+    },
+    {
+      href: resolve('/(site)/faq'),
+      title: 'FAQ',
+      text: 'Is it free? Where is my data? Does it work on Chrome or phones?',
+    },
+    {
+      href: resolve('/(site)/compare/[product]', { product: 'huntr' }),
+      title: 'AppliCliq vs Huntr',
+      text: 'Price, privacy and features, side by side.',
+    },
+    {
+      href: resolve('/(site)/compare/[product]', { product: 'teal' }),
+      title: 'AppliCliq vs Teal',
+      text: 'Price, privacy and features, side by side.',
+    },
+    {
+      href: resolve('/(site)/bangladesh'),
+      title: 'Job seekers in Bangladesh',
+      text: 'Tracking applications from Bdjobs, LinkedIn and company sites.',
+    },
+  ];
+
   const secondaryBtn =
     'border-line text-ink hover:bg-surface-muted focus-visible:ring-accent rounded-md border px-4 py-2 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none';
 
@@ -245,9 +289,10 @@
 </script>
 
 <Seo
-  title="AppliCliq – Job Application Tracker"
-  description="Save job postings from any site and track every application from saved to offer. Free and open source. Your data stays in your browser and your own Google Drive."
+  title="AppliCliq – Free Job Application Tracker Extension"
+  description="Save jobs from any site in one click and track every application from saved to offer. Free, open source, private: your data stays with you."
   path="/"
+  jsonLd={[softwareApplication, person, website]}
 />
 
 <main>
@@ -418,7 +463,7 @@
       <p class="text-ink-muted mt-3 max-w-2xl">
         There is no AppliCliq server. Your jobs live in your browser's storage and sync through a
         hidden app folder in your own Google Drive, which AppliCliq can't see outside of. No
-        analytics, no tracking, no third parties.
+        analytics or tracking in the extension or the dashboard, no third parties.
       </p>
       <a
         href={resolve('/(site)/privacy')}
@@ -427,6 +472,23 @@
         Read the privacy policy →
       </a>
     </div>
+  </section>
+
+  <section aria-labelledby="learn-title" class="mx-auto max-w-5xl px-4 pb-20">
+    <h2 id="learn-title" class="text-2xl font-semibold tracking-tight">Learn more</h2>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {#each learnMore as item (item.href)}
+        <li>
+          <a
+            href={item.href}
+            class="border-line hover:bg-surface-muted focus-visible:ring-accent block h-full rounded-xl border p-4 transition focus-visible:ring-2 focus-visible:outline-none"
+          >
+            <span class="font-medium">{item.title}</span>
+            <span class="text-ink-muted mt-1 block text-sm">{item.text}</span>
+          </a>
+        </li>
+      {/each}
+    </ul>
   </section>
 
   <SupportSection qr={data.qr} />

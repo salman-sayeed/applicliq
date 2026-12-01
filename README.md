@@ -80,7 +80,7 @@
   passphrase.
 - Resumes stay in your browser unless you turn on "Sync resumes to Google Drive" (on by default
   only with encrypted sync).
-- No analytics, no tracking, no ads. See the [privacy policy](https://applicliq.pages.dev/privacy).
+- No analytics, tracking or ads in the extension or the dashboard (the website counts visits with cookieless Cloudflare Web Analytics). See the [privacy policy](https://applicliq.pages.dev/privacy).
 
 ## How to use
 

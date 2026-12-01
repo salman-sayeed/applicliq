@@ -10,8 +10,11 @@ const { version } = JSON.parse(
   version: string;
 };
 
-/** Google Identity Services (sign-in on /app) is the only remote origin the site talks to. */
+/** Google Identity Services (sign-in on /app), the one remote script the dashboard loads. */
 const GIS = 'https://accounts.google.com/gsi/';
+/** Cloudflare Web Analytics: the beacon script and where it reports (public pages only). */
+const CF_BEACON = 'https://static.cloudflareinsights.com';
+const CF_INSIGHTS = 'https://cloudflareinsights.com';
 
 export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(version) },
@@ -31,13 +34,14 @@ export default defineConfig({
         mode: 'hash',
         directives: {
           'default-src': ['self'],
-          'script-src': ['self', `${GIS}client`],
+          'script-src': ['self', `${GIS}client`, CF_BEACON],
           'style-src': ['self', 'unsafe-inline', `${GIS}style`],
           'connect-src': [
             'self',
             'https://www.googleapis.com',
             'https://oauth2.googleapis.com',
             'https://accounts.google.com',
+            CF_INSIGHTS,
           ],
           'frame-src': [GIS],
           'img-src': ['self', 'data:'],

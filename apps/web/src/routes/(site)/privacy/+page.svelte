@@ -9,10 +9,11 @@
   title="Privacy policy · AppliCliq"
   description="AppliCliq has no server. Your job data stays in your browser and in a hidden app folder in your own Google Drive."
   path="/privacy"
+  crumbs={[{ name: 'Privacy policy', path: '/privacy' }]}
 />
 
 <main
-  class="[&_a]:text-accent mx-auto max-w-3xl px-4 py-14 text-[15px] leading-relaxed [&_a:hover]:underline [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_li]:mt-1.5 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5"
+  class="[&_a]:text-accent mx-auto max-w-3xl px-4 py-14 text-[15px] leading-relaxed [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-2 [&_a:hover]:decoration-2 [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_li]:mt-1.5 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5"
 >
   <h1 class="text-3xl font-semibold tracking-tight">Privacy policy</h1>
   <p class="text-ink-muted">Effective {EFFECTIVE}</p>
@@ -28,7 +29,11 @@
         Your jobs are stored in your browser and, if you turn on sync, in a hidden app folder in
         <strong>your own Google Drive</strong>. Nowhere else.
       </li>
-      <li>No accounts, analytics, tracking, ads or cookies. Nothing is sold or shared.</li>
+      <li>
+        No accounts, tracking, ads or cookies. Nothing is sold or shared. The public pages of this
+        website count visits with Cloudflare Web Analytics, which uses no cookies and collects no
+        personal data; the extension and the dashboard have no analytics at all.
+      </li>
     </ul>
   </div>
 
@@ -239,12 +244,25 @@
       standard request data such as IP addresses to deliver pages and protect against abuse. The website
       sends Cloudflare none of your job data.
     </li>
+    <li id="web-analytics">
+      <strong>Cloudflare Web Analytics</strong> counts visits to this website’s public pages (the
+      home page, guides, FAQ and the like), so we can see which pages are read. It sets no cookies,
+      doesn’t use local storage or fingerprinting, and doesn’t track you across sites or build a
+      profile of you. For each page view it records the page address, the referring site, the
+      browser, operating system and country (worked out from the request), and page-load timings,
+      and shows us only totals. It is not loaded on the web dashboard (<code>/app</code>) or in the
+      extension, and never sees your job data. See Cloudflare’s
+      <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.
+    </li>
     <li>
       The browser stores (Chrome Web Store, Firefox Add-ons, Edge Add-ons) distribute the extension
       under their own policies.
     </li>
   </ul>
-  <p>There are no analytics, advertising, error-reporting or tracking services of any kind.</p>
+  <p>
+    Apart from the visit counts above, there are no analytics, advertising, error-reporting or
+    tracking services of any kind, and none at all in the extension or the dashboard.
+  </p>
 
   <h2>Your choices and deleting your data</h2>
   <ul>
