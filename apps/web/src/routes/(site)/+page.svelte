@@ -14,24 +14,46 @@
   import pickerShot from '#lib/assets/screenshots/extension-picker.webp';
   import menuShot from '#lib/assets/screenshots/extension-menu.webp';
   import Screenshots from '#lib/Screenshots.svelte';
-  import saveVideo from '#lib/assets/screenshots/save-a-job.mp4';
-  import savePoster from '#lib/assets/screenshots/save-a-job-poster.jpg';
-  import { onMount } from 'svelte';
+  import saveVideoMp4 from '#lib/assets/screenshots/save-a-job.mp4';
+  import saveVideoWebm from '#lib/assets/screenshots/save-a-job.webm';
+  import savePoster from '#lib/assets/screenshots/save-a-job-poster.webp';
+  import { onMount, tick } from 'svelte';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
 
-  // The demo plays only when motion is welcome; otherwise its poster shows and the button
-  // starts it. Autoplay starts here, after hydration, never from the prerendered HTML.
+  // The demo's sources are attached only when it nears the viewport, so the page loads just the
+  // poster. With reduced motion it waits for the play button instead of autoplaying.
   let video = $state<HTMLVideoElement>();
+  let loaded = $state(false);
   let playing = $state(false);
+  const loadVideo = async () => {
+    if (loaded || !video) return;
+    loaded = true;
+    await tick();
+    video.load();
+  };
+  const playVideo = async () => {
+    await loadVideo();
+    video?.play().catch(() => {});
+  };
   onMount(() => {
     const reduced =
       matchMedia('(prefers-reduced-motion: reduce)').matches ||
       document.documentElement.hasAttribute('data-reduce-motion');
-    if (!reduced) video?.play().catch(() => {});
+    if (reduced || !video) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        void playVideo();
+      },
+      { rootMargin: '200px' },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
   });
-  const toggleVideo = () => (video?.paused ? video.play().catch(() => {}) : video?.pause());
+  const toggleVideo = () => (video?.paused ? playVideo() : video?.pause());
 
   // The visitor's browser picks the highlighted store card and the manual install button. The
   // prerendered HTML (no browser known yet) shows neither.
@@ -232,10 +254,10 @@
         <!-- Silent screen recording; the caption and the popup screenshot below describe it. -->
         <video
           bind:this={video}
-          src={saveVideo}
           poster={savePoster}
-          width="1600"
-          height="1000"
+          width="1920"
+          height="1020"
+          autoplay
           muted
           loop
           playsinline
@@ -244,14 +266,29 @@
           onpause={() => (playing = false)}
           aria-label="Saving a job: on a job posting, the AppliCliq popup opens with the title, company, location and salary already filled in; a note is added and the job is saved."
           class="border-line bg-surface-muted h-auto w-full rounded-xl border shadow-sm"
-        ></video>
+        >
+          {#if loaded}
+            <source src={saveVideoWebm} type="video/webm" />
+            <source src={saveVideoMp4} type="video/mp4" />
+          {/if}
+        </video>
         <button
           type="button"
           onclick={toggleVideo}
           aria-label={playing ? 'Pause the demo' : 'Play the demo'}
-          class="bg-ink/70 text-surface hover:bg-ink/85 focus-visible:ring-accent absolute right-3 bottom-3 flex size-9 items-center justify-center rounded-full backdrop-blur transition focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+          class={[
+            'bg-ink/70 text-surface hover:bg-ink/85 focus-visible:ring-accent absolute flex items-center justify-center rounded-full backdrop-blur transition focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
+            loaded
+              ? 'right-3 bottom-3 size-9'
+              : 'top-1/2 left-1/2 size-16 -translate-x-1/2 -translate-y-1/2 shadow-lg',
+          ]}
         >
-          <svg viewBox="0 0 20 20" fill="currentColor" class="size-4" aria-hidden="true">
+          <svg
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            class={loaded ? 'size-4' : 'size-7'}
+            aria-hidden="true"
+          >
             {#if playing}
               <path d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" />
             {:else}
